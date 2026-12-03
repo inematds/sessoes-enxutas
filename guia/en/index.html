@@ -785,6 +785,19 @@
     <div class="numero"><b>5×</b><span>cheaper is each branch of a base session (US$ 0.016) than a typical new session (US$ 0.084).</span></div>
   </div>
   <p class="sub">Each approach ran once with the fast memory empty; today's, the batch, and the base-and-branches one ran two more times, with new texts, and stayed in the same range. In the "all at the same time" round, two calls wrote about 11 thousand more tokens than the others, for no clear reason. The raw numbers for each call are in the repository.</p>
+ <h3>What Claude Code's /usage points to</h3>
+  <p class="sub"><code>/usage</code> shows the subscription limit. It also runs without the interactive screen: <code>claude -p "/usage"</code>. Whole machine, 7 days up to 12/03/2026, 2,030 sessions; the slices overlap.</p>
+  <table class="tabela">
+    <thead><tr><th>Slice of usage</th><th>What it says</th><th>What the study proposes</th></tr></thead>
+    <tbody>
+      <tr><th>69%</th><td>many sessions at the same time (up to 60 together)</td><td>batches and branches: fewer sessions</td></tr>
+      <tr><th>59%</th><td>sessions that don't clear when switching topics</td><td><code>/clear</code> when switching topics</td></tr>
+      <tr><th>41%</th><td>global CLAUDE.md with 9 thousand tokens on every request</td><td>lean CLAUDE.md, in a tree</td></tr>
+      <tr><th>11%</th><td>general-purpose subagents</td><td>check the model they use</td></tr>
+      <tr><th>5%</th><td>a guide skill (13% in the last 24 h)</td><td>parts of it on a cheaper model</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">New session, one-line request: it starts with 33 thousand tokens in an empty folder and 45 thousand in a folder with a large CLAUDE.md and memory. Without CLAUDE.md, 13 thousand; without CLAUDE.md, hooks and plugins, 3 thousand (Sonnet 5.5, 12/03/2026).</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->

@@ -785,6 +785,19 @@
     <div class="numero"><b>5×</b><span>mais barato cada galho de uma sessão base (US$ 0,016) do que uma sessão nova típica (US$ 0,084).</span></div>
   </div>
   <p class="sub">Cada jeito rodou uma vez com a memória rápida vazia; o de hoje, o lote e o de base e galhos rodaram mais duas vezes, com textos novos, e ficaram na mesma faixa. Na rodada "todas ao mesmo tempo", duas chamadas gravaram uns 11 mil tokens a mais que as outras, sem motivo claro. Os números brutos de cada chamada estão no repositório.</p>
+  <h3>O que o /usage do Claude Code aponta</h3>
+  <p class="sub">O <code>/usage</code> mostra o limite da assinatura. Ele também roda sem a tela interativa: <code>claude -p "/usage"</code>. Máquina inteira, 7 dias até 03/12/2026, 2.030 sessões; as fatias se sobrepõem.</p>
+  <table class="tabela">
+    <thead><tr><th>Fatia do uso</th><th>O que ele diz</th><th>O que o estudo propõe</th></tr></thead>
+    <tbody>
+      <tr><th>69%</th><td>muitas sessões ao mesmo tempo (até 60 juntas)</td><td>lote e galhos: menos sessões</td></tr>
+      <tr><th>59%</th><td>sessões que não limpam ao trocar de assunto</td><td><code>/clear</code> ao trocar de assunto</td></tr>
+      <tr><th>41%</th><td>CLAUDE.md global com 9 mil tokens em cada pedido</td><td>CLAUDE.md enxuto, em árvore</td></tr>
+      <tr><th>11%</th><td>subagentes de uso geral</td><td>conferir o modelo que eles usam</td></tr>
+      <tr><th>5%</th><td>uma skill de guia (13% nas últimas 24 h)</td><td>partes dela num modelo mais barato</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Sessão nova, pedido de uma linha: entra com 33 mil tokens numa pasta vazia e 45 mil numa pasta com CLAUDE.md e memória grandes. Sem o CLAUDE.md, 13 mil; sem CLAUDE.md, hooks e plugins, 3 mil (Sonnet 5.5, 03/12/2026).</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
