@@ -1,0 +1,37 @@
+# conta ~/.claude-inematds — 03/12/2026 20:30
+You are currently using your subscription to power your Claude Code usage
+
+Current session: 5% used · resets Dec 4, 12:40am (America/Sao_Paulo)
+Current week (all models): 12% used · resets Dec 10, 11am (America/Sao_Paulo)
+Current week (Fable): 0% used · resets Dec 10, 11am (America/Sao_Paulo)
+
+
+# conta ~/.claude — 03/12/2026 20:30
+You are currently using your subscription to power your Claude Code usage
+
+Current week (all models): 27% used · resets Dec 7, 8:59pm (America/Sao_Paulo)
+Current week (Fable): 2% used · resets Dec 7, 8:59pm (America/Sao_Paulo)
+
+What's contributing to your usage?
+
+What's contributing to your usage?
+Approximate · sessions on this machine only · shares overlap
+
+Last 24h · 3565 requests · 509 sessions
+  77%  Run fewer sessions at once · up to 60 at once
+  61%  Start fresh when you switch tasks · run /clear
+  41%  Trim ~/.claude-inematds/CLAUDE.md · 9k tokens per request
+  38%  Check which models your subagents use · share covers whole sessions, not only subagents
+  13%  Run /projetos-landing-guia on a cheaper model
+  Top skills: /projetos-landing-guia 13%, /session-handoff 3%, /atualiza-portal 3%, /postar-telegram 1%, /prime 1%
+  Top subagents: general-purpose 2%, projetos-landing-guia 1%, session-handoff 1%
+  Top MCP servers: plugin:context-mode:context-mode 1%
+
+Last 7d · 18499 requests · 2030 sessions
+  69%  Run fewer sessions at once · up to 60 at once
+  60%  Start fresh when you switch tasks · run /clear
+  41%  Trim ~/.claude-inematds/CLAUDE.md · 9k tokens per request
+  11%  Check which model "general-purpose" subagents use
+  Top skills: /projetos-landing-guia 5%, /session-handoff 2%, /atualiza-portal 2%, /playbook-implementacao 1%, /postar-telegram 1%
+  Top subagents: general-purpose 11%, session-handoff 3%, projetos-landing-guia 2%
+  Top MCP servers: plugin:context-mode:context-mode 1%

@@ -56,6 +56,27 @@ janela de 5 h e da semana já foi). Foi ele que deu a pista inicial (sessões si
 pedido). Uso: anotar o `/usage` com data e hora **antes** e **depois** de cada mudança, para confirmar na régua da
 assinatura o que os registros mostram em tokens.
 
+Ele também roda sem a tela interativa: `CLAUDE_CONFIG_DIR=<conta> claude -p "/usage"` (não gasta pedido ao modelo).
+Linha de base em `medicoes/usage-2026-12-03.txt`:
+
+| Conta | Semana | Janela de 5 h |
+|---|---|---|
+| inematds | 12% (renova 10/12) | 5% |
+| nei | 27% (renova 07/12) | — |
+
+O que o `/usage` aponta (máquina inteira, últimos 7 dias, 2.030 sessões; as fatias se sobrepõem):
+
+| Fatia do uso | Sinal | Seção |
+|---|---|---|
+| 69% | muitas sessões ao mesmo tempo (até 60 juntas) | 3 (lote e galhos reduzem o número de sessões) |
+| 59% | sessões que não limpam ao trocar de assunto | 6 |
+| 41% | CLAUDE.md global com 9 mil tokens em cada pedido | 4 e 5 |
+| 11% | subagentes `general-purpose` (conferir o modelo deles) | 9 |
+| 5% (13% nas últimas 24 h) | skill `/projetos-landing-guia` (sugere modelo mais barato) | 9 |
+
+Confirma o diagnóstico dos registros: número de sessões, conversa longa e CLAUDE.md. Traz duas pistas novas:
+o modelo dos subagentes e o guia.
+
 ---
 
 ## 2. Fluxo de um vídeo hoje (refazvideo / explicavideo)
@@ -257,3 +278,6 @@ rotinas sobretudo como gerador de imagem (`image_gen`) e no yt-pubx; a traduçã
 - Repetir a medição da carga fixa e testar uma rotina enxuta com os hooks de segurança.
 - Rascunho do CLAUDE.md em árvore para discutir.
 - Anotar o `/usage` antes e depois de cada mudança.
+- Pistas do `/usage`: subagentes `general-purpose` são 11% da semana (ver qual modelo usam; o revisor independente é
+  um deles); `/projetos-landing-guia` foi 13% das últimas 24 h (avaliar partes em modelo mais barato).
+- O `/usage` conta 2.030 sessões em 7 dias; os registros contaram 4.426 (as duas contas). Entender a diferença.
