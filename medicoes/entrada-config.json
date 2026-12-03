@@ -46,5 +46,13 @@
   "entrada": 2,
   "total_entrada": 3674,
   "resposta": "ok"
+ },
+ {
+  "variante": "pasta vazia, ferramentas normais, com skills",
+  "total_entrada": 47482
+ },
+ {
+  "variante": "pasta vazia, ferramentas normais, --disable-slash-commands",
+  "total_entrada": 34880
  }
 ]

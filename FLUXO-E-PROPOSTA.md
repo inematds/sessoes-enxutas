@@ -178,6 +178,20 @@ Leitura:
 - **~10 mil são hooks e plugins** (context-mode, superpowers, claude-mem, avisos de fim...).
 - Uma rotina que não precisa disso abriria com **~3 mil em vez de ~33–45 mil (10–15× menos)**.
 
+### A lista de skills (medido em 03/12/2026, com as ferramentas normais)
+
+O teste anterior de skills rodava sem ferramentas, e sem a ferramenta Skill a lista nem entra. Com as ferramentas
+normais (como no terminal e nos críticos que leem imagens):
+
+| Variante | Entrada (tokens) |
+|---|---|
+| Com as skills (72 globais + plugins) | 47.482 |
+| Sem skills (`--disable-slash-commands`) | 34.880 |
+
+**A lista de skills pesa ~12,6 mil tokens por sessão.** Toda skill global entra em toda sessão (o nome e a descrição).
+Proposta: deixar global só o que se usa em qualquer projeto e levar o resto para a pasta do projeto que usa
+(`<projeto>/.claude/skills/`) ou para o `~/projetos/skills-reserva` (que já existe e não carrega).
+
 ### Proposta: configuração enxuta para rotinas
 
 As rotinas (`claude -p` dos críticos, tradução, juiz) rodam sem o CLAUDE.md global e sem hooks/plugins de sessão
