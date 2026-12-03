@@ -1,10 +1,25 @@
 # Como as sessões gastam e o que muda — explicação simples
 
 Texto para entender e explicar a outras pessoas. Números da semana até 03/12/2026, medidos nos registros das
-duas contas Claude (`medicoes/projecao.json`, `medicoes/rotinas-por-tipo-7d.json`). Ainda é **proposta**: nada
-foi aplicado nas rotinas.
+duas contas Claude (`medicoes/projecao.json`, `medicoes/rotinas-por-tipo-7d.json`) e no teste da carga fixa
+(`medicoes/entrada-config.json`). Ainda é **proposta**: nada foi aplicado nas rotinas.
 
-## 1. A régua
+Seções:
+1. Diagnóstico do gasto
+2. Fluxo de um vídeo hoje
+3. Otimização: lote e galhos
+4. Otimização do CLAUDE.md (global e local), hooks e plugins
+5. Proposta: CLAUDE.md em árvore (vantagens e riscos)
+6. Hábitos no terminal
+7. Codex
+8. O que já se testou e não funciona
+9. Em aberto
+
+---
+
+## 1. Diagnóstico do gasto
+
+### A régua
 
 Tudo vira uma unidade só, o "equivalente", pesada pelo preço de cada coisa:
 
@@ -14,60 +29,73 @@ Tudo vira uma unidade só, o "equivalente", pesada pelo preço de cada coisa:
 | Ler do cache (entrada repetida) | 0,1 |
 | Resposta do modelo | 5 |
 
-Gravar custa 20× mais que reler. Por isso, abrir sessão nova para cada tarefa sai caro: a entrada é toda gravada de novo.
+Gravar custa 20× mais que reler. Por isso abrir sessão nova para cada tarefa sai caro: a entrada é toda gravada de novo.
 
-## 2. Para onde vai o gasto
+### Para onde vai a semana
 
 | Onde | Quanto da semana | Por quê |
 |---|---|---|
-| Abrir sessão nas rotinas | ~1/3 | cada tarefa automática abre sessão nova e grava de novo ~21 mil tokens de entrada (CLAUDE.md, regras, ferramentas) |
+| Abrir sessão nas rotinas | ~1/3 | cada tarefa automática abre sessão nova e grava de novo a entrada inteira |
 | "Outros" das rotinas | ~1/3 | sessões longas de trabalho real (vídeo, publicação, curso); ainda não classificadas |
 | Conversas longas no terminal | ~1/4 | a conversa inteira é relida a cada mensagem |
 | Volta depois de pausa | ~8% | conversa parada mais de 1 hora regrava tudo |
 
-Rotinas = 60% da semana (4.210 sessões); terminal = 40% (216 sessões).
+Rotinas (`claude -p`) = 60% da semana em 4.210 sessões; terminal = 40% em 216 sessões.
 
-## 3. Os casos, com exemplo
+| Rotina | Sessões na semana | Quanto do gasto dela é só abrir |
+|---|---|---|
+| Leitores simulados | 1.292 | 95% |
+| Juiz do vídeo | 1.116 | 88% |
+| Tradução | 1.112 | 75% |
+| "Outros" | 648 | 29% |
 
-Exemplos com números redondos; o que foi medido está marcado.
+### O medidor oficial: `/usage`
 
-1. **Tradução.** 5 textos = 5 sessões × 21 mil × 2 ≈ 210 mil só para abrir. Em **lote**, 1 sessão ≈ 42 mil + os
-   textos. **Medido: 4,8× mais barato.**
-2. **Leitores simulados e juiz do vídeo.** 4 leitores × (entrada + roteiro + imagens ≈ 40 mil) × 2 ≈ 320 mil. Em
-   **galhos**: base 80 mil + 4 × 4 mil ≈ 96 mil. **Medido no teste: galho 5× mais barato que sessão nova.**
-3. **Conversa longa no terminal.** 300 mil tokens de conversa: cada mensagem relê ≈ 30 mil. Depois de `/clear` ao
-   trocar de assunto: ≈ 2 mil.
-4. **Volta depois de pausa.** 200 mil de conversa parada > 1 h: regrava ≈ 400 mil numa mensagem. Com handoff antes
-   e `/clear` + `/prime` na volta: ≈ 60 mil.
-5. **"Outros".** O gasto ali é o trabalho em si. Falta classificar antes de propor algo.
+Os números acima vêm dos registros (tokens). O `/usage` do Claude Code mostra o **limite da assinatura** (quanto da
+janela de 5 h e da semana já foi). Foi ele que deu a pista inicial (sessões simultâneas 66%, CLAUDE.md 9 mil por
+pedido). Uso: anotar o `/usage` com data e hora **antes** e **depois** de cada mudança, para confirmar na régua da
+assinatura o que os registros mostram em tokens.
 
-## 4. Lote e galho
+---
+
+## 2. Fluxo de um vídeo hoje (refazvideo / explicavideo)
+
+1. **A sessão do terminal faz o trabalho**: roteiro, storyboard, scripts. É uma só e vai ficando longa.
+2. **Cada verificação abre sessões novas `claude -p`, sempre do zero**:
+   - crítico da chamada (`critico_chamada.py`): 3 votos = 3 sessões;
+   - juiz viral (`qa_viral.py`): 3 votos com imagens = 3 sessões, até 6 turnos cada;
+   - críticos de gancho e visual (`critico_gancho.py`, `critico_visual.py`): mais sessões.
+3. **Retentativa**: se reprovar, o texto é reescrito e roda de novo, com mais 3 sessões do zero. A chamada tem até
+   3 rodadas: até 9 sessões só ali. Se um modelo falha, o voto roda de novo no modelo de reserva, também do zero.
+4. **Subagente**: só o revisor independente do guia (do zero de propósito).
+5. **Espera longa (HeyGen)**: o vigia `continua` abre outra sessão nova que lê o bilhete `CONTINUAR.md`.
+
+Na semana, leitores simulados + juiz = 2.408 sessões, e 88–95% do gasto delas é só abrir.
+
+---
+
+## 3. Otimização: lote e galhos
+
+### O que é cada um
 
 - **Lote**: vários textos numa sessão só. Serve para tarefa que **não opina** (tradução).
-- **Galho**: uma cópia de uma conversa que já existe, que começa de onde ela parou e segue sozinha. Abre-se 1
-  sessão **base** com o que é comum (regras, roteiro, imagens) e cada voto é um galho dela
+- **Galho**: cópia de uma conversa que já existe, que começa de onde ela parou e segue sozinha. Abre-se 1 sessão
+  **base** com o que é comum (regras, roteiro, imagens) e cada voto é um galho dela
   (`claude -p --resume <base> --fork-session`). Cada galho sai da base, não dos outros: o voto 2 não vê o voto 1.
   Serve para **opinião e voto**.
 - **Sessão do zero**: quando o olhar precisa ser novo de verdade (revisor independente). Fica como está.
 
-No Codex existe o mesmo: `codex exec fork <id>` (galho) e `codex exec resume <id>` (continuar a mesma sessão).
-O ganho no Codex **não foi medido**: o cache e o limite da assinatura funcionam diferente.
+Comparação: explicar um projeto por 1 hora a 4 colegas. Sem galho, você repete 4 vezes. Com galho, explica uma vez
+e cada colega "clona" a memória de quem ouviu e só dá a opinião dele.
 
-## 5. O fluxo de um vídeo hoje (refazvideo / explicavideo)
+### Exemplos (números redondos; o medido está marcado)
 
-1. A sessão do terminal faz o trabalho: roteiro, storyboard, scripts. É uma só e vai ficando longa.
-2. Cada verificação abre sessões novas `claude -p`, sempre do zero:
-   - crítico da chamada (`critico_chamada.py`): 3 votos = 3 sessões;
-   - juiz viral (`qa_viral.py`): 3 votos com imagens = 3 sessões, até 6 turnos cada;
-   - críticos de gancho e visual (`critico_gancho.py`, `critico_visual.py`): mais sessões.
-3. **Retentativa**: se reprovar, o texto é reescrito e roda de novo, com mais 3 sessões do zero (a chamada tem até
-   3 rodadas, ou seja, até 9 sessões). Se um modelo falha, o voto roda de novo no modelo de reserva, também do zero.
-4. Subagente: só o revisor independente do guia (do zero de propósito).
-5. Espera longa (HeyGen): o vigia `continua` abre outra sessão nova que lê o bilhete `CONTINUAR.md`.
+1. **Tradução.** 5 textos = 5 sessões × 21 mil × 2 ≈ 210 mil só para abrir. Em lote, 1 sessão ≈ 42 mil + os
+   textos. **Medido: 4,8× mais barato.**
+2. **Leitores e juiz.** 4 leitores × (entrada + roteiro + imagens ≈ 40 mil) × 2 ≈ 320 mil. Em galhos: base 80 mil
+   + 4 × 4 mil ≈ 96 mil. **Medido no teste: galho 5× mais barato que sessão nova.**
 
-Na semana: leitores simulados + juiz = 2.408 sessões; 88–95% do gasto delas é só abrir.
-
-## 6. O que mudaria
+### O que mudaria
 
 | Hoje | Proposta |
 |---|---|
@@ -94,7 +122,7 @@ Na semana: leitores simulados + juiz = 2.408 sessões; 88–95% do gasto delas �
 - Medir num vídeo pronto antes de ligar: gasto e notas lado a lado; as notas têm de ficar parecidas.
 - Ordem: `critico_motor.py` desligado → medir → ligar → tradução em lote. Versão nova do explicavideos com CHANGELOG.
 
-## 7. Quanto volta
+### Quanto volta
 
 | Mudança | Corte por semana | Situação |
 |---|---|---|
@@ -103,16 +131,16 @@ Na semana: leitores simulados + juiz = 2.408 sessões; 88–95% do gasto delas �
 | Tradução em lote | ~3% | medido |
 | **Total** | **~13%** | |
 
-O que já se testou e **não** muda o gasto: mudar a pasta, enfileirar, espaçar as chamadas, desligar partes do
-prompt do sistema. A versão enxuta `--bare` dá economia mas exige API key, então fica fora (regra: só assinatura).
+Esta conta foi feita com a entrada de ~21 mil por sessão. A seção 4 mostra que a entrada real hoje é maior;
+os dois cortes se somam (menos sessões e cada uma mais leve).
 
-Em aberto: classificar o terço de "outros"; hábito no terminal (`/clear` ao trocar de assunto, handoff antes de pausa).
+---
 
-## 8. A carga fixa: CLAUDE.md, hooks e plugins (medido em 03/12/2026)
+## 4. Otimização do CLAUDE.md (global e local), hooks e plugins
 
-Os testes anteriores já rodavam **sem ferramentas** (`--tools ""`), e tirar as skills (`--disable-slash-commands`)
-não mudou nada. Faltava medir o texto que entra em toda sessão. Medido com `kit/medir-entrada.py`
-(conta inematds, Sonnet 5.5, pedido "Responda só: ok", 1 sessão por variante; `medicoes/entrada-config.json`):
+Os testes de lote e galho já rodavam **sem ferramentas** (`--tools ""`), e tirar as skills
+(`--disable-slash-commands`) não mudou nada. Faltava medir o texto que entra em toda sessão. Medido com
+`kit/medir-entrada.py` (conta inematds, Sonnet 5.5, pedido "Responda só: ok", 1 sessão por variante):
 
 | Variante | Entrada da sessão (tokens) |
 |---|---|
@@ -123,22 +151,32 @@ não mudou nada. Faltava medir o texto que entra em toda sessão. Medido com `ki
 | Pasta wifi, como hoje | 45.377 |
 | Pasta wifi, sem CLAUDE.md, memória e configuração do usuário | 3.674 |
 
-Leitura: **~20 mil tokens são CLAUDE.md** e **~10 mil são hooks e plugins** (context-mode, superpowers, claude-mem,
-avisos...). Uma rotina que não precisa disso abriria com **~3 mil em vez de ~33–45 mil (10–15× menos)**.
-Juntando com galhos e lote: menos sessões e cada uma mais leve.
+Leitura:
+- **~20 mil tokens são CLAUDE.md** (global 38 KB + o da pasta + memória do projeto; na pasta wifi, mais 10 KB de
+  CLAUDE.md e 17 KB de memória).
+- **~10 mil são hooks e plugins** (context-mode, superpowers, claude-mem, avisos de fim...).
+- Uma rotina que não precisa disso abriria com **~3 mil em vez de ~33–45 mil (10–15× menos)**.
 
-Cuidados antes de aplicar:
+### Proposta: configuração enxuta para rotinas
+
+As rotinas (`claude -p` dos críticos, tradução, juiz) rodam sem o CLAUDE.md global e sem hooks/plugins de sessão
+interativa, cada uma levando no próprio pedido as regras de que precisa. O terminal com o Nei continua igual.
+
+### Cuidados
+
 - Os hooks de segurança (ex.: `modelo-local-sem-aprovacao`, gancho de lições) moram na configuração do usuário.
-  Uma rotina enxuta tem de levar **só esses** de volta (`--settings` com os hooks de segurança).
-- A rotina perde as regras globais. Cada rotina precisa das suas regras no próprio pedido (os críticos já trazem).
-  Medir que as notas e saídas não pioram antes de ligar.
-- 1 medição por variante; o tamanho da entrada é estável, mas repetir antes de usar o número no guia.
+  A rotina enxuta tem de levar **só esses** de volta (`--settings` com os hooks de segurança).
+- `--bare` não serve: exige API key (regra: só assinatura).
+- A rotina perde as regras globais. Medir que notas e saídas não pioram antes de ligar.
+- 1 medição por variante; repetir antes de usar o número no guia.
 
-## 9. CLAUDE.md em árvore (proposta)
+---
 
-Hoje o CLAUDE.md global tem 38 KB e vai inteiro para toda sessão, inclusive o terminal. Proposta: o CLAUDE.md vira um
-**índice curto** (só as regras que valem sempre, como "só assinatura", autor dos commits, não mexer no Vercel) e
-cada assunto vai para um arquivo próprio que o agente lê **quando precisa**, como já fazem os runbooks:
+## 5. Proposta: CLAUDE.md em árvore
+
+Hoje o CLAUDE.md global tem 38 KB e vai inteiro para toda sessão, inclusive o terminal. Proposta: virar um **índice
+curto** com só as regras que valem sempre, e cada assunto num arquivo próprio que o agente lê **quando precisa**,
+como os runbooks já fazem:
 
 ```
 CLAUDE.md (índice, ~3–5 KB)
@@ -151,6 +189,71 @@ CLAUDE.md (índice, ~3–5 KB)
 ```
 
 Cada linha do índice diz **quando** ler o arquivo ("antes de publicar vídeo, leia regras/publicacao.md").
-Cuidado: `@arquivo` dentro do CLAUDE.md **carrega na hora** (não economiza); a árvore tem de ser por caminho que o
-agente lê sob demanda. O risco é o agente não ler a regra quando devia; por isso o que é trava dura continua no
-índice ou num hook. Medir: tamanho da entrada antes × depois e se as regras continuam sendo seguidas.
+
+### Vantagens
+
+- Toda sessão (rotina e terminal) abre mais leve; a volta depois de pausa também regrava menos.
+- Regras ficam organizadas por assunto: mais fácil achar, atualizar e não repetir.
+- O agente lê com atenção o que é do assunto da tarefa, em vez de 38 KB de tudo misturado.
+
+### Riscos
+
+- **O agente não ler a regra quando devia.** Por isso trava dura (só assinatura, nunca API sem autorização, autor
+  dos commits, não mexer no Vercel, exclusão no Telegram) continua no índice ou num hook.
+- **`@arquivo` dentro do CLAUDE.md carrega na hora** e não economiza nada: a árvore tem de ser por caminho que o
+  agente abre sob demanda.
+- Regras duplicadas ou desatualizadas entre os arquivos. Uma regra mora num lugar só.
+- Mudança grande: fazer em paralelo (rascunho), comparar e só depois trocar.
+
+### Como medir
+
+Tamanho da entrada antes × depois (`kit/medir-entrada.py`), `/usage` antes × depois, e se as regras continuam sendo
+seguidas (casos de teste com as travas duras).
+
+---
+
+## 6. Hábitos no terminal
+
+| Hábito | Exemplo | Ganho |
+|---|---|---|
+| `/clear` ao trocar de assunto | conversa de 300 mil: cada mensagem relê ≈ 30 mil; depois do `/clear`, ≈ 2 mil | pega a releitura (~1/4 da semana) |
+| Handoff antes de pausa > 1 h, `/clear` + `/prime` na volta | 200 mil parados regravam ≈ 400 mil numa mensagem; com handoff, ≈ 60 mil | pega a regravação (~8% da semana) |
+
+O corte automático em 400 mil já está ligado. Ganho não medido.
+
+---
+
+## 7. Codex
+
+O Codex tem os mesmos recursos (conferido no codex-cli 0.172.0):
+- galho: `codex exec fork <id-da-sessão> "pergunta"`;
+- continuar a mesma sessão: `codex exec resume <id>` ou `--last`;
+- lote: mandar vários textos num pedido só.
+
+O ganho no Codex **não foi medido**: o cache e o limite da assinatura funcionam diferente. Hoje o Codex aparece nas
+rotinas sobretudo como gerador de imagem (`image_gen`) e no yt-pubx; a tradução saiu dele para o Sonnet.
+
+---
+
+## 8. O que já se testou e não funciona
+
+| Ideia | Resultado |
+|---|---|
+| Mudar a pasta onde a sessão roda | não muda |
+| Enfileirar ou espaçar as chamadas | não muda |
+| Abrir em escada (1ª sozinha, depois as outras) | não muda |
+| Rajada (todas ao mesmo tempo) | **piora** ~18% |
+| `--exclude-dynamic-system-prompt-sections` | não muda |
+| Tirar skills e comandos (`--disable-slash-commands`) | não muda |
+| Prompt do sistema de uma linha | **piora** (perde o cache compartilhado) |
+| `--bare` (modo mínimo) | economiza, mas exige API key: fora |
+
+---
+
+## 9. Em aberto
+
+- Classificar o terço de "outros" (576 mi equivalente na semana): sessões longas de trabalho real.
+- Medir galhos num vídeo pronto (juiz e chamada).
+- Repetir a medição da carga fixa e testar uma rotina enxuta com os hooks de segurança.
+- Rascunho do CLAUDE.md em árvore para discutir.
+- Anotar o `/usage` antes e depois de cada mudança.
