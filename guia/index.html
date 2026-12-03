@@ -515,7 +515,7 @@
       <p class="num">Jeito 1 · o de hoje</p>
       <h3>Uma sessão por tarefa</h3>
       <p class="bom">É como as rotinas da INEMA fazem hoje: tradução, juízes de vídeo, leitores simulados (personas que dão nota ao vídeo).</p>
-      <p>Cada sessão nova carrega cerca de 30 mil tokens antes de ler a tarefa: as instruções do Claude Code, as suas regras (o arquivo CLAUDE.md) e o resto do contexto. Uns 9 mil vêm prontos da memória rápida (o cache). Os outros 21 mil são gravados de novo, a cada tarefa, e gravar custa 20 vezes o que custa ler da memória rápida.</p>
+      <p>Neste teste (sem ferramentas), cada sessão nova carrega cerca de 30 mil tokens antes de ler a tarefa; com ferramentas e skills, como no terminal, são uns 47 mil: as instruções do Claude Code, as suas regras (o arquivo CLAUDE.md) e o resto do contexto. Uns 9 mil vêm prontos da memória rápida (o cache). Os outros 21 mil são gravados de novo, a cada tarefa, e gravar custa 20 vezes o que custa ler da memória rápida.</p>
       <p class="analogia"><b>Como no dia a dia:</b> chamar um táxi para cada sacola do mercado. A corrida é curta, mas a bandeirada é cobrada cinco vezes.</p>
       <ul class="chips"><li>~21 mil tokens gravados por sessão</li><li>resposta: ~20 tokens</li><li>3 rodadas: US$ 0,42 a 0,46</li></ul>
       </div>
@@ -754,7 +754,7 @@
     <div class="barra cinza"><span>Terminal: reler a conversa</span><span class="trilho"><i style="--w:90%"></i></span><b>28%</b></div>
     <div class="barra cinza"><span>Terminal: regravar após pausa</span><span class="trilho"><i style="--w:26%"></i></span><b>8%</b></div>
     <div class="barra cinza"><span>Terminal: respostas</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
-    <p class="nota">Rotinas automáticas (barras amarelas): 4.210 sessões, 60% do gasto. Conversas no terminal (barras cinza): 216 sessões, 40%. Só abrir sessão é 95% do gasto dos leitores, 88% do juiz, 75% da tradução e 29% das tarefas longas.</p>
+    <p class="nota">Tarefas longas: montar vídeo, publicar, gerar curso. Fichas de vídeo: a etapa que escreve a ficha de um vídeo antes do avatar. Reler a conversa: a cada mensagem, o Claude lê de novo toda a conversa. Regravar após pausa: conversa parada mais de 1 hora é gravada de novo inteira. Rotinas automáticas (barras amarelas): 4.210 sessões, 60% do gasto. Conversas no terminal (barras cinza): 216 sessões, 40%. Só abrir sessão é 95% do gasto dos leitores, 88% do juiz, 75% da tradução e 29% das tarefas longas.</p>
   </div>
   <table class="tabela" style="margin-top:18px">
     <thead><tr><th>Rotina</th><th>Sessões na semana</th><th>Quanto do gasto é só abrir</th><th>Serve para</th></tr></thead>
@@ -807,7 +807,7 @@
   </div>
   <h3 style="margin-top:26px">O que dá para fazer com isso</h3>
   <ol class="tres">
-    <li><p><b>Rotinas com configuração enxuta.</b> Um juiz ou um tradutor automático não precisa das regras sobre cursos, vídeos e redes. Ele abre só com o pedido dele e com o hook de segurança. Medido: de 47 mil para uns 13 a 16 mil tokens quando a rotina usa ferramentas, e uns 3 mil quando não usa. Testamos também que o hook de segurança continua barrando o que deve.</p></li>
+    <li><p><b>Rotinas com configuração enxuta.</b> Um juiz ou um tradutor automático não precisa das regras sobre cursos, vídeos e redes. Ele abre só com o pedido dele e com o hook de segurança. Medido: de 47 mil para uns 13 a 16 mil tokens quando a rotina usa ferramentas, e uns 3 mil quando não usa. Testamos também que, nessa configuração, o hook de segurança continua barrando um comando proibido (registro na pasta de medições).</p></li>
     <li><p><b>Skills no lugar certo.</b> Global só o que se usa em qualquer projeto. A skill de um projeto vai para a pasta dele; a rara vai para uma reserva que não carrega.</p></li>
     <li><p><b>CLAUDE.md em árvore.</b> O arquivo vira um índice curto e cada assunto ganha um arquivo próprio, lido só quando a tarefa pede. <b>As regras de segurança e as travas duras (as regras que nunca podem ser quebradas, como não usar API sem autorização) não saem do índice</b>: ficam no CLAUDE.md e no AGENTS.md (o equivalente do Codex), e as que já são hooks continuam hooks. A troca só acontece se um teste com cada trava passar antes e depois.</p></li>
     <li><p><b>Hábitos no terminal.</b> Projeto novo começa na pasta dele, não numa pasta de hub com regras e memória grandes. Ao trocar de assunto, conversa limpa. Antes de uma pausa longa, um resumo do que foi feito e do que falta, e a volta começa por ele numa conversa nova.</p></li>
@@ -840,7 +840,7 @@
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>Quer só entender, sem rodar nada?</h3><p class="mut">Os diagramas e a tabela acima são o estudo inteiro. Os números brutos de cada chamada estão na pasta de medições do repositório.</p></div>
-    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são três programas pequenos em Python. Estão no repositório <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são quatro programas pequenos em Python. Estão no repositório <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
     <div class="bloco"><h3>É técnico?</h3><p class="mut">Como medir, como repetir cada teste e o que cada número quer dizer estão no <a href="https://github.com/inematds/sessoes-enxutas#readme" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
@@ -848,11 +848,11 @@
 <!-- ========== KITS ========== -->
 <section id="kits"><div class="wrap">
   <p class="kicker">Kits</p>
-  <h2>Três kits para fazer isso em qualquer sistema, com a segurança primeiro</h2>
-  <p class="sub"><b>Em construção:</b> os três ainda não estão no repositório; esta seção será atualizada com o link de cada um quando sair. Os kits medem e propõem; quem decide é você. Nenhum muda uma rotina, uma regra ou uma skill sem o seu sim e sem medir antes e depois.</p>
+  <h2>Três kits em construção, com a segurança primeiro</h2>
+  <p class="sub"><b>Em construção:</b> os três ainda não estão no repositório; esta seção será atualizada com o link de cada um quando sair. Hoje já dá para usar os programas de medir e testar do repositório. Os kits medem e propõem; quem decide é você. Nenhum muda uma rotina, uma regra ou uma skill sem o seu sim e sem medir antes e depois.</p>
   <div class="cartoes3">
     <div class="bloco"><h3>1. Auditoria semanal</h3><p class="mut">Guarda uma foto do limite da assinatura das contas, mede quanto uma sessão nova carrega e aponta o que cresceu na semana: regras mais longas, skill nova global, rotina nova abrindo sessão para cada tarefa. Só lê e relata.</p></div>
-    <div class="bloco"><h3>2. Configuração do Claude e do Codex</h3><p class="mut">Mede o peso das regras e das skills, separa as skills entre global, projeto e reserva e propõe as regras em árvore. <b>As regras de segurança e as travas duras ficam no CLAUDE.md e no AGENTS.md</b>, e os hooks de segurança nunca saem. Antes de trocar, um teste com cada trava tem de passar.</p></div>
+    <div class="bloco"><h3>2. Configuração do Claude e do Codex (o assistente de programação da OpenAI)</h3><p class="mut">Mede o peso das regras e das skills, separa as skills entre global, projeto e reserva e propõe as regras em árvore. <b>As regras de segurança e as travas duras ficam no CLAUDE.md e no AGENTS.md</b>, e os hooks de segurança nunca saem. Antes de trocar, um teste com cada trava tem de passar.</p></div>
     <div class="bloco"><h3>3. Otimizador de sistemas</h3><p class="mut">Procura num sistema onde ele abre sessões de IA, mede quanto cada uma gasta e diz qual vira lote, qual vira galhos e qual deve continuar do zero. A mudança vem com chave de liga e desliga, e só entra depois de medir num caso real que o resultado não piorou.</p></div>
   </div>
   <table class="tabela" style="margin-top:18px">
@@ -860,7 +860,7 @@
     <tbody>
       <tr><th>Auditoria semanal</th><td>tudo, como régua</td><td>evita que o peso volte a crescer</td></tr>
       <tr><th>Configuração</th><td>regras, skills, hooks e plugins</td><td>de 47 mil para 13 a 16 mil tokens na abertura de uma rotina com ferramentas (uns 3 mil sem ferramentas)</td></tr>
-      <tr><th>Sistemas</th><td>sessões abertas por tarefa</td><td>13% da semana em três rotinas (lote medido, galhos estimados)</td></tr>
+      <tr><th>Sistemas</th><td>sessões abertas por tarefa</td><td>13% da semana em três rotinas (lote testado em 5 títulos, corte da semana estimado)</td></tr>
     </tbody>
   </table>
 </div></section>
@@ -885,7 +885,7 @@
   </div>
   <p class="sub">Cada jeito rodou uma vez com a memória rápida vazia; o de hoje, o lote e o de base e galhos rodaram mais duas vezes, com textos novos, e ficaram na mesma faixa. Na rodada "todas ao mesmo tempo", duas chamadas gravaram uns 11 mil tokens a mais que as outras, sem motivo claro. Os números brutos de cada chamada estão no repositório.</p>
   <h3>O que o /usage do Claude Code aponta</h3>
-  <p class="sub">O <code>/usage</code> mostra o limite da assinatura. Ele também roda fora da tela interativa, então dá para guardar uma foto dele toda semana. Máquina inteira, 7 dias até 03/12/2026, 2.030 sessões; as fatias se sobrepõem.</p>
+  <p class="sub">O <code>/usage</code> mostra o limite da assinatura. Ele também roda fora da tela interativa, então dá para guardar uma foto dele toda semana. Máquina inteira, 7 dias até 03/12/2026; as fatias se sobrepõem. O /usage conta 2.030 sessões no jeito dele, e os registros somaram 4.426 sessões com resposta; essa diferença de contagem ainda está sendo conferida, e as porcentagens não dependem dela.</p>
   <table class="tabela">
     <thead><tr><th>Fatia do uso</th><th>O que ele diz</th><th>O que o estudo propõe</th></tr></thead>
     <tbody>
