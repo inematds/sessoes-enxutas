@@ -400,7 +400,7 @@
       <span class="marcao"><span class="vigia">Sessões enxutas</span> <span class="esp">o custo de abrir sessão no Claude Code</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Sua rotina abre sessões.</span> <span class="l">Cada uma paga a entrada.</span> <span class="l"><em>Juntar corta até 5 vezes.</em></span></span>
     </h1>
-    <p class="lead">O limite do Claude acaba antes da hora, e uma parte grande vem das rotinas automáticas: cada tarefa abre uma sessão nova, que carrega uns 30 mil tokens (os pedaços de texto pelos quais o limite é contado) antes de começar. Nos sistemas do INEMA, as rotinas são 60% do gasto. Juntar as tarefas cortou até 5 vezes o custo de cada leva; na semana, o corte estimado é de 13% do total.</p>
+    <p class="lead">O limite do Claude acaba antes da hora, e uma parte grande vem das rotinas automáticas: cada tarefa abre uma sessão nova, que carrega uns 30 mil tokens (os pedaços de texto pelos quais o limite é contado) antes de começar. Nos sistemas do INEMA, as rotinas são 60% do gasto. Juntar ou bifurcar as tarefas cortou até 5 vezes o custo de cada leva; na semana, o corte estimado é de 13% do total.</p>
   </div>
   <figure class="f2"><img src="assets/banner.jpg" alt="Sessões enxutas: o limite rende mais quando a rotina abre menos sessões" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -481,7 +481,7 @@
       <header><span class="n">4</span><h3>Aplicar e medir de novo</h3></header>
       <div class="quem"><span class="tag ia">A IA</span><p>Muda um sistema por vez e mede a semana seguinte.</p></div>
       <div class="quem"><span class="tag">Você</span><p>Confere se a qualidade continuou a mesma. Se não baixou o gasto, volta atrás.</p></div>
-      <p class="porque"><span>Por quê</span>O número de antes e o de depois ficam lado a lado nesta página.</p>
+      <p class="porque"><span>Por quê</span>Quando a mudança entrar, o número de antes e o de depois aparecem lado a lado nesta página. Ainda não foi medido.</p>
     </article>
   </div>
 </div></section>
@@ -490,7 +490,7 @@
 <section id="jeitos"><div class="wrap">
   <p class="kicker">Os jeitos testados</p>
   <h2>11 jeitos de abrir. Três mudam a conta.</h2>
-  <p class="sub">Mesma tarefa em todos: traduzir 5 títulos curtos, com o mesmo modelo (Sonnet 5.5), pela assinatura, em 03/12/2026. Cada jeito começou com a memória rápida do modelo vazia, como na primeira leva de uma rotina.</p>
+  <p class="sub">Mesma tarefa em todos: traduzir 5 títulos curtos, com o mesmo modelo (o Sonnet 5.5, o modelo médio do Claude), pela assinatura, em 03/12/2026. Cada jeito começou com a memória rápida do modelo vazia, como na primeira leva de uma rotina.</p>
   <div class="jeitos-l">
 
     <article class="jeito-l">
@@ -514,7 +514,7 @@
       <div class="jl-txt">
       <p class="num">Jeito 1 · o de hoje</p>
       <h3>Uma sessão por tarefa</h3>
-      <p class="bom">É como as rotinas da INEMA fazem hoje: tradução, juízes de vídeo, leitores simulados.</p>
+      <p class="bom">É como as rotinas da INEMA fazem hoje: tradução, juízes de vídeo, leitores simulados (personas que dão nota ao vídeo).</p>
       <p>Cada sessão nova carrega cerca de 30 mil tokens antes de ler a tarefa: as instruções do Claude Code, as suas regras (o arquivo CLAUDE.md) e o resto do contexto. Uns 9 mil vêm prontos da memória rápida (o cache). Os outros 21 mil são gravados de novo, a cada tarefa, e gravar custa 20 vezes o que custa ler da memória rápida.</p>
       <p class="analogia"><b>Como no dia a dia:</b> chamar um táxi para cada sacola do mercado. A corrida é curta, mas a bandeirada é cobrada cinco vezes.</p>
       <ul class="chips"><li>~21 mil tokens gravados por sessão</li><li>resposta: ~20 tokens</li><li>3 rodadas: US$ 0,42 a 0,46</li></ul>
@@ -533,7 +533,7 @@
 <g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · 5 textos juntos</text><text class="s" x="16" y="43">um por linha, num pedido só</text></g>
 <g class="nd" data-dwell="1400" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 sessão</text><text class="s" x="16" y="43">grava 21 mil uma vez</text></g>
 <g class="nd wait" data-dwell="2000" data-checks="linha 1 ✓|linha 2 ✓|linha 3 ✓|linha 4 ✓|linha 5 ✓" data-pref="" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 1 resposta</text><text class="s" x="16" y="43">as 5 traduções separadas</text></g>
-<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,087 a 0,093</text><text class="s" x="16" y="43">4,6 a 5,2 vezes menos</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,087 a 0,093</text><text class="s" x="16" y="43">cerca de 5 vezes menos</text></g>
 <text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
 <circle class="ring" r="20"/><circle class="tok" r="9"/>
 </svg>
@@ -545,7 +545,7 @@
       <p class="bom">Para tarefas parecidas e que não precisam ser independentes: traduzir títulos, legendas, descrições.</p>
       <p>A entrada é paga uma vez e serve para todas. Com 5 textos o custo caiu para um quinto; com 30, o ganho cresce, porque a entrada continua a mesma e só a resposta aumenta. Nas duas repetições, as 5 traduções voltaram certas, uma por linha, na ordem.</p>
       <p class="analogia"><b>Como no dia a dia:</b> um táxi só para todas as sacolas. Uma bandeirada, a mesma corrida.</p>
-      <ul class="chips"><li>4,6× a 5,2× mais barato com 5 textos</li><li>3 rodadas, todas com as 5 linhas certas</li></ul>
+      <ul class="chips"><li>4,8× a 4,9× mais barato com 5 textos</li><li>3 rodadas, todas com as 5 linhas certas</li></ul>
       </div>
     </article>
 
@@ -573,7 +573,7 @@
       <p class="bom">Para tarefas que precisam ser independentes: os votos de um juiz, as opiniões de leitores diferentes.</p>
       <p>Uma sessão base é aberta uma vez, com as instruções fixas. Cada tarefa nasce dela como um galho (o Claude Code tem uma opção própria para isso). O galho já encontra a entrada pronta na memória rápida e paga só a parte dele. Um galho não vê o que o outro respondeu.</p>
       <p class="analogia"><b>Como no dia a dia:</b> uma prova impressa uma vez e fotocopiada para cada aluno. Ninguém reescreve o enunciado, e ninguém cola do vizinho.</p>
-      <ul class="chips"><li>galho: US$ 0,016 contra US$ 0,09 de uma sessão nova (5,5×)</li><li>base reaproveitada por até 1 h</li><li>5 textos: 2,6× a 4,6× mais barato</li></ul>
+      <ul class="chips"><li>galho: US$ 0,016 contra US$ 0,084 de uma sessão nova típica (5×)</li><li>base reaproveitada por até 1 h</li><li>5 textos: 2,5× a 4,2× mais barato</li></ul>
       </div>
     </article>
 
@@ -613,8 +613,8 @@
       <div class="jl-txt">
       <p class="num">Jeitos 5 a 11 · sem ganho</p>
       <h3>O que parecia ajudar e não ajudou</h3>
-      <p class="bom">Seis ideias boas no papel ficaram iguais ao jeito de hoje. Uma ficou pior.</p>
-      <p>Rodar todas na mesma pasta, uma de cada vez, esperar 10 segundos depois da primeira, soltar a primeira sozinha e as outras depois (em escada), tirar a data e a pasta do começo das instruções, desligar a lista de habilidades ou trocar as instruções por uma linha: nada disso mudou a conta. Soltar as 5 ao mesmo tempo custou 18% a mais.</p>
+      <p class="bom">Cinco ideias boas no papel ficaram iguais ao jeito de hoje. Duas ficaram piores.</p>
+      <p>Rodar todas na mesma pasta, uma de cada vez, esperar 10 segundos depois da primeira, soltar a primeira sozinha e as outras depois (em escada), tirar a data e a pasta do começo das instruções, ou desligar a lista de habilidades (os comandos extras que o Claude Code carrega): nada disso mudou a conta. Soltar as 5 ao mesmo tempo custou 18% a mais, e trocar as instruções do Claude Code por uma linha custou 21% a mais.</p>
       <p class="analogia"><b>Como no dia a dia:</b> chamar os cinco táxis em fila, ou da mesma esquina, não muda a bandeirada. Só muda se for um táxi.</p>
       </div>
     </article>
@@ -631,8 +631,8 @@
       <tr><th>Pausa de 10 s depois da 1ª</th><td>5</td><td>0,43</td><td>igual</td></tr>
       <tr><th>Sem a parte dinâmica no começo</th><td>5</td><td>0,44</td><td>igual</td></tr>
       <tr><th>Retomar a mesma sessão</th><td>1</td><td>0,16</td><td>2,8× menos</td></tr>
-      <tr><th>Base e bifurcações</th><td>1 + 5 galhos</td><td>0,10 a 0,17</td><td>2,6× a 4,6× menos</td></tr>
-      <tr><th>Lote: os 5 num pedido</th><td>1</td><td>0,087 a 0,093</td><td>4,6× a 5,2× menos</td></tr>
+      <tr><th>Base e bifurcações</th><td>1 + 5 galhos</td><td>0,10 a 0,17</td><td>2,5× a 4,2× menos</td></tr>
+      <tr><th>Lote: os 5 num pedido</th><td>1</td><td>0,087 a 0,093</td><td>4,8× a 4,9× menos</td></tr>
     </tbody>
   </table>
   </div>
@@ -651,7 +651,7 @@
     <div class="bloco">
       <h3>O que o teste mostrou</h3>
       <p>Mesmo texto em pastas diferentes: a segunda sessão leu tudo pronto. Texto novo na mesma pasta: gravou os 21 mil de novo. Ou seja, numa sessão nova o texto da tarefa entra antes de um bloco fixo grande. Mudou a tarefa, o bloco inteiro é gravado outra vez.</p>
-      <p class="medido">Texto repetido: grava 3 mil. Texto novo: grava 21 mil. Medido em 03/12/2026.</p>
+      <p class="medido">Texto repetido: grava 3 mil. Texto novo: grava 21 mil. Medido numa rodada de conferência em 03/12/2026 (números no repositório).</p>
     </div>
     <div class="bloco">
       <h3>Por que o lote e o galho escapam</h3>
@@ -745,7 +745,7 @@
   <h2>A proposta, por ordem de ganho e risco</h2>
   <ol class="tres">
     <li><p><b>Tradução em lote</b> (o tradutor central da INEMA). Vários textos por chamada, conferindo que voltou uma tradução por texto. Menor risco e o teste já está feito. Corte esperado: 49 milhões por semana.</p></li>
-    <li><p><b>Leitores simulados e juiz do vídeo em galhos</b> (o explicavideo e o rtex). Uma sessão base por vídeo, com o roteiro e as imagens; um galho por leitor e por voto. Antes, medir num vídeo pronto se a nota dos juízes continua a mesma. Corte esperado: 198 milhões por semana.</p></li>
+    <li><p><b>Leitores simulados e juiz do vídeo em galhos</b> (o explicavideo e o rtex, os sistemas de vídeo do INEMA). Uma sessão base por vídeo, com o roteiro e as imagens; um galho por leitor e por voto. Antes, medir num vídeo pronto se a nota dos juízes continua a mesma. Corte esperado: 198 milhões por semana.</p></li>
     <li><p><b>Olhar as tarefas longas.</b> Separar o que está nos 576 milhões que ainda não têm nome e repetir a análise.</p></li>
   </ol>
   <p class="mut">Cada passo entra sozinho e é medido na semana seguinte, com o número de antes e o de depois nesta página.</p>
@@ -781,22 +781,22 @@
   <div class="numeros">
     <div class="numero"><b>4.426</b><span>sessões com resposta em 7 dias até 03/12/2026; 4.210 abertas por rotinas, 216 por pessoas no terminal.</span></div>
     <div class="numero"><b>21 mil</b><span>tokens gravados de novo a cada sessão nova com tarefa nova, antes de qualquer trabalho (Sonnet 5.5, 03/12/2026).</span></div>
-    <div class="numero"><b>5×</b><span>mais barato traduzir 5 títulos num pedido só: US$ 0,09 contra US$ 0,42 a 0,46, em 3 rodadas.</span></div>
-    <div class="numero"><b>5,5×</b><span>mais barato cada galho de uma sessão base (US$ 0,016) do que uma sessão nova (US$ 0,09).</span></div>
+    <div class="numero"><b>4,8×</b><span>mais barato traduzir 5 títulos num pedido só: US$ 0,09 contra US$ 0,42 a 0,46, em 3 rodadas.</span></div>
+    <div class="numero"><b>5×</b><span>mais barato cada galho de uma sessão base (US$ 0,016) do que uma sessão nova típica (US$ 0,084).</span></div>
   </div>
-  <p class="sub">Cada jeito rodou uma vez com a memória rápida vazia; o de hoje, o lote e o de base e galhos rodaram mais duas vezes, com textos novos, e ficaram na mesma faixa. Duas chamadas da primeira rodada vieram com 3 mil tokens a mais sem motivo claro. Os números brutos de cada chamada estão no repositório.</p>
+  <p class="sub">Cada jeito rodou uma vez com a memória rápida vazia; o de hoje, o lote e o de base e galhos rodaram mais duas vezes, com textos novos, e ficaram na mesma faixa. Na rodada "todas ao mesmo tempo", duas chamadas gravaram uns 11 mil tokens a mais que as outras, sem motivo claro. Os números brutos de cada chamada estão no repositório.</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
 <section id="perguntas"><div class="wrap"><div class="col">
   <p class="kicker">Perguntas</p>
-  <h2>Perguntas antes de mudar</h2>
+  <h2>Perguntas rápidas</h2>
   <div class="faq">
     <details><summary>Isso vale para as minhas conversas no terminal?</summary><p>Pouco. Numa conversa, a sessão já está aberta e cada mensagem lê o histórico da memória rápida. Ali o que pesa é a conversa crescer: limpe a conversa ao trocar de assunto ou deixe o Claude Code resumi-la.</p></details>
     <details><summary>E subagente, aquele ajudante que a IA abre no meio da conversa?</summary><p>É uma sessão nova, com a mesma entrada para pagar. Vale quando a tarefa gera muita coisa para ler e devolve um resumo curto. Para tarefa pequena, faça na própria conversa.</p></details>
     <details><summary>Manter a memória rápida acesa com uma mensagem a cada 50 minutos resolve?</summary><p>Numa conversa longa que você vai retomar, ajuda. Nas rotinas, não: cada tarefa nova regrava a entrada de qualquer jeito, porque o texto novo vem antes do bloco fixo.</p></details>
     <details><summary>Preciso de chave de API?</summary><p>Não. Tudo foi medido e testado pela assinatura, chamando o Claude Code como as rotinas chamam.</p></details>
-    <details><summary>Quanto custou fazer os testes?</summary><p>Os testes registrados no repositório somam US$ 4,70 em preço de tabela. Com as rodadas de conferência, foram uns 110 pedidos curtos ao Sonnet 5.5, perto de US$ 7, tudo pela assinatura.</p></details>
+    <details><summary>Quanto custou fazer os testes?</summary><p>Os testes registrados no repositório somam US$ 4,66 em preço de tabela. Com as rodadas de conferência, foram uns 110 pedidos curtos ao Sonnet 5.5, perto de US$ 7, tudo pela assinatura.</p></details>
   </div>
 </div></div></section>
 

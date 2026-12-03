@@ -31,8 +31,8 @@ Mesma tarefa (traduzir 5 títulos), Sonnet 5.5, assinatura, 03/12/2026, cada jei
 | Pausa de 10 s depois da 1ª | 5 | 0,43 | igual |
 | `--exclude-dynamic-system-prompt-sections` | 5 | 0,44 | igual |
 | Retomar a mesma sessão (`--resume`) | 1 | 0,16 | 2,8× menos |
-| Base + bifurcações (`--resume <base> --fork-session`) | 1 + 5 | 0,10 a 0,17 | 2,6× a 4,6× menos |
-| Lote (5 textos num pedido) | 1 | 0,087 a 0,093 | 4,6× a 5,2× menos |
+| Base + bifurcações (`--resume <base> --fork-session`) | 1 + 5 | 0,10 a 0,17 | 2,5× a 4,2× menos |
+| Lote (5 textos num pedido) | 1 | 0,087 a 0,093 | 4,8× a 4,9× menos |
 
 Numa tarefa só, também sem ganho: `--disable-slash-commands` (0,0914 contra 0,0915) e `--system-prompt` de uma linha (0,11).
 
@@ -59,7 +59,7 @@ Equivalente = tokens ponderados pelo preço relativo: entrada 1; gravar no cache
 
 | Arquivo | O que faz |
 |---|---|
-| `kit/medir.py` | Lê `~/.claude*/projects/*/*.jsonl`, soma o `usage` por projeto e tipo (rotina = `sdk-cli`, terminal = `cli`) e mostra quanto foi só abrir (gravação no cache). |
+| `kit/medir.py` | Lê `~/.claude*/projects/*/*.jsonl`, soma o `usage` por projeto e tipo (rotina = `sdk-cli`, terminal = `cli`) e mostra quanto foi só abrir (gravação no cache). A separação por tipo de rotina usada no guia (tradução, juiz, leitores) foi feita pela primeira mensagem de cada sessão (`medicoes/resumo-7d.json`); peça à sua IA para fazer o mesmo com as suas. |
 | `kit/testar.py` | Roda os cenários A–G com chamadas reais e grava `medicoes/testes.json`. Cada cenário começa com o cache frio (marca única em `--append-system-prompt`). `--textos arquivo.txt` (um texto por linha) e `--pedido "… {t}"` trocam a tarefa pela sua. Os cenários H–K do estudo (retomar, sem skills, instruções curtas, base + bifurcações) rodaram em scripts de conferência e estão gravados no mesmo `testes.json`. |
 | `kit/repetir.py` | Repete hoje × lote × base+bifurcações com textos novos e acumula em `medicoes/repeticoes.json`. Confere se o lote voltou com 5 linhas. |
 | `medicoes/` | Números brutos: `testes.json` (cada chamada), `repeticoes.json`, `resumo-7d.json` (base da semana por tipo de rotina), `projecao.json`. |
@@ -74,7 +74,7 @@ python3 kit/testar.py --textos meus.txt --pedido "Traduza para o inglês, respon
 python3 kit/repetir.py --rodadas 2
 ```
 
-`testar.py` faz ~45 chamadas curtas; `repetir.py`, 12 por rodada. Gastam limite da assinatura (preço de tabela: US$ 4,70 registrados em `medicoes/`; ~US$ 7 com as rodadas de conferência).
+`testar.py` faz ~45 chamadas curtas; `repetir.py`, 12 por rodada. Gastam limite da assinatura (preço de tabela: US$ 4,66 registrados em `medicoes/`; ~US$ 7 com as rodadas de conferência).
 
 **Como aplicar o lote** (tradução): mandar N textos num pedido, pedir uma linha por texto na mesma ordem, e conferir a contagem de linhas; se não bater, cair para 1 por chamada.
 

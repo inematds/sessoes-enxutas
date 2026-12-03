@@ -400,7 +400,7 @@
       <span class="marcao"><span class="vigia">Sesiones ligeras</span> <span class="esp">el costo de abrir una sesión en Claude Code</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Tu rutina abre sesiones.</span> <span class="l">Cada una paga la entrada.</span> <span class="l"><em>Juntar reduce hasta 5 veces.</em></span></span>
     </h1>
-    <p class="lead">El límite de Claude se acaba antes de tiempo, y una parte grande viene de las rutinas automáticas: cada tarea abre una sesión nueva, que carga unos 30 mil tokens (los trozos de texto por los que se cuenta el límite) antes de empezar. En los sistemas de INEMA, las rutinas son el 60% del gasto. Juntar las tareas redujo hasta 5 veces el costo de cada tanda; en la semana, la reducción estimada es del 13% del total.</p>
+    <p class="lead">El límite de Claude se acaba antes de tiempo, y una parte grande viene de las rutinas automáticas: cada tarea abre una sesión nueva, que carga unos 30 mil tokens (los pedazos de texto con los que se cuenta el límite) antes de empezar. En los sistemas de INEMA, las rutinas son el 60% del gasto. Juntar o bifurcar las tareas redujo hasta 5 veces el costo de cada tanda; en la semana, el recorte estimado es del 13% del total.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-es.jpg" alt="Sesiones ligeras: el límite rinde más cuando la rutina abre menos sesiones" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -423,7 +423,7 @@
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">En una frase</p>
-  <p class="frase"><strong>Quieres que el límite de Claude dure toda la semana, incluso con rutinas corriendo solas.</strong> Este estudio mide a dónde se va el límite en los sistemas de INEMA, prueba 11 formas de abrir las sesiones con tareas reales y propone los cambios con números:</p>
+  <p class="frase"><strong>Quieres que el límite de Claude dure toda la semana, aunque haya rutinas corriendo solas.</strong> Este estudio mide a dónde se va el límite en los sistemas de INEMA, prueba 11 formas de abrir las sesiones con tareas reales y propone los cambios con números:</p>
   <ul class="tres-j">
     <li><b>medir</b>: cuánto gasta cada rutina y cuánto de eso es solo para abrir;</li>
     <li><b>juntar</b>: varias tareas parecidas en un solo pedido (el lote);</li>
@@ -458,13 +458,13 @@
   <hr class="risco">
   <p class="kicker">Cómo funciona</p>
   <h2>El estudio en 4 pasos</h2>
-  <p class="sub">Primero medir, después probar con tareas reales, y solo entonces proponer el cambio. Entra en un sistema a la vez y se mide de nuevo.</p>
+  <p class="sub">Primero medir, luego probar con tareas reales, y solo entonces proponer el cambio. Entra en un sistema a la vez y se mide de nuevo.</p>
   <div class="passos">
     <article class="passo">
       <header><span class="n">1</span><h3>Medir a dónde se va el límite</h3></header>
       <div class="quem"><span class="tag ia">La IA</span><p>Abre el informe de uso del propio Claude Code y lee los registros de las sesiones de la semana.</p></div>
       <div class="quem"><span class="tag vigia">El programa</span><p>Suma cuánto gastó cada sistema y cuánto de eso fue solo para abrir la sesión.</p></div>
-      <p class="porque"><span>Por qué</span>Sin medir, se recorta lo que se ve, no lo que pesa.</p>
+      <p class="porque"><span>Por qué</span>Sin medir, recortamos lo que se ve, no lo que pesa.</p>
     </article>
     <article class="passo">
       <header><span class="n">2</span><h3>Probar formas de abrir</h3></header>
@@ -480,8 +480,8 @@
     <article class="passo">
       <header><span class="n">4</span><h3>Aplicar y medir de nuevo</h3></header>
       <div class="quem"><span class="tag ia">La IA</span><p>Cambia un sistema a la vez y mide la semana siguiente.</p></div>
-      <div class="quem"><span class="tag">Tú</span><p>Verificas que la calidad siga igual. Si el gasto no bajó, se da marcha atrás.</p></div>
-      <p class="porque"><span>Por qué</span>El número de antes y el de después quedan lado a lado en esta página.</p>
+      <div class="quem"><span class="tag">Tú</span><p>Compruebas que la calidad siga igual. Si el gasto no bajó, se vuelve atrás.</p></div>
+      <p class="porque"><span>Por qué</span>Cuando el cambio entre, el número de antes y el de después aparecerán lado a lado en esta página. Aún no se ha medido.</p>
     </article>
   </div>
 </div></section>
@@ -490,7 +490,7 @@
 <section id="jeitos"><div class="wrap">
   <p class="kicker">Las formas probadas</p>
   <h2>11 formas de abrir. Tres cambian la cuenta.</h2>
-  <p class="sub">La misma tarea en todas: traducir 5 títulos cortos, con el mismo modelo (Sonnet 5.5), con suscripción, el 03/12/2026. Cada forma empezó con la memoria rápida del modelo vacía, como en la primera tanda de una rutina.</p>
+  <p class="sub">Misma tarea en todas: traducir 5 títulos cortos, con el mismo modelo (Sonnet 5.5, el modelo intermedio de Claude), con la suscripción, el 03/12/2026. Cada forma empezó con la memoria rápida del modelo vacía, como en la primera tanda de una rutina.</p>
   <div class="jeitos-l">
 
     <article class="jeito-l">
@@ -514,7 +514,7 @@
       <div class="jl-txt">
       <p class="num">Forma 1 · la de hoy</p>
       <h3>Una sesión por tarea</h3>
-      <p class="bom">Así lo hacen hoy las rutinas de INEMA: traducción, jueces de video, lectores simulados.</p>
+      <p class="bom">Así lo hacen hoy las rutinas de INEMA: traducción, jueces de video, lectores simulados (personas que califican el video).</p>
       <p>Cada sesión nueva carga cerca de 30 mil tokens antes de leer la tarea: las instrucciones de Claude Code, tus reglas (el archivo CLAUDE.md) y el resto del contexto. Unos 9 mil vienen listos de la memoria rápida (el caché). Los otros 21 mil se graban de nuevo, en cada tarea, y grabar cuesta 20 veces lo que cuesta leer de la memoria rápida.</p>
       <p class="analogia"><b>Como en el día a día:</b> pedir un taxi para cada bolsa del supermercado. El viaje es corto, pero el banderazo se cobra cinco veces.</p>
       <ul class="chips"><li>~21 mil tokens grabados por sesión</li><li>respuesta: ~20 tokens</li><li>3 rondas: US$ 0,42 a 0,46</li></ul>
@@ -533,7 +533,7 @@
 <g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · 5 textos juntos</text><text class="s" x="16" y="43">uno por línea, en un solo pedido</text></g>
 <g class="nd" data-dwell="1400" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 sesión</text><text class="s" x="16" y="43">graba 21 mil una vez</text></g>
 <g class="nd wait" data-dwell="2000" data-checks="línea 1 ✓|línea 2 ✓|línea 3 ✓|línea 4 ✓|línea 5 ✓" data-pref="" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 1 respuesta</text><text class="s" x="16" y="43">las 5 traducciones separadas</text></g>
-<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,087 a 0,093</text><text class="s" x="16" y="43">4,6 a 5,2 veces menos</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,087 a 0,093</text><text class="s" x="16" y="43">cerca de 5 veces menos</text></g>
 <text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
 <circle class="ring" r="20"/><circle class="tok" r="9"/>
 </svg>
@@ -543,9 +543,9 @@
       <p class="num">Forma 2 · el lote</p>
       <h3>Varias tareas en un solo pedido</h3>
       <p class="bom">Para tareas parecidas que no necesitan ser independientes: traducir títulos, subtítulos, descripciones.</p>
-      <p>La entrada se paga una vez y sirve para todas. Con 5 textos el costo bajó a una quinta parte; con 30, la ganancia crece, porque la entrada sigue igual y solo aumenta la respuesta. En las dos repeticiones, las 5 traducciones volvieron correctas, una por línea, en orden.</p>
+      <p>La entrada se paga una vez y sirve para todas. Con 5 textos el costo cayó a una quinta parte; con 30, la ganancia crece, porque la entrada sigue igual y solo aumenta la respuesta. En las dos repeticiones, las 5 traducciones volvieron correctas, una por línea, en orden.</p>
       <p class="analogia"><b>Como en el día a día:</b> un solo taxi para todas las bolsas. Un banderazo, el mismo viaje.</p>
-      <ul class="chips"><li>4,6× a 5,2× más barato con 5 textos</li><li>3 rondas, todas con las 5 líneas correctas</li></ul>
+      <ul class="chips"><li>4,8× a 4,9× más barato con 5 textos</li><li>3 rondas, todas con las 5 líneas correctas</li></ul>
       </div>
     </article>
 
@@ -553,13 +553,13 @@
       <div class="jl-diag">
 <div class="diag" data-diag>
 <div class="ctl"><span data-rot>Base y bifurcaciones</span><button type="button" data-btn>Pausar</button></div>
-<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama de la sesión base con bifurcaciones: una sesión base graba las instrucciones una vez, cada texto se vuelve una bifurcación que lee la base lista, ninguna ve a las otras, la cuenta queda entre 10 y 17 centavos de dólar">
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama de la sesión base con bifurcaciones: una sesión base graba las instrucciones una vez, cada texto se convierte en una bifurcación que lee la base lista, ninguna ve a las otras, la cuenta queda entre 10 y 17 centavos de dólar">
 <line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
 <text class="lb" x="46" y="104">la entrada queda lista</text>
 <text class="lb" x="46" y="210">cada texto en una rama</text>
 <text class="lb" x="46" y="322">una no ve a la otra</text>
 <g class="nd" data-dwell="1200" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Sesión base</text><text class="s" x="16" y="43">instrucciones fijas, graba 21 mil una vez</text></g>
-<g class="nd wait" data-dwell="3400" data-checks="rama 1: lee lo listo|rama 2: lee lo listo|rama 3: lee lo listo|rama 4: lee lo listo|rama 5: lee lo listo" data-pref="" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 bifurcación por texto</text><text class="s" x="16" y="43">cada una graba solo 3 mil</text></g>
+<g class="nd wait" data-dwell="3400" data-checks="rama 1: lee listo|rama 2: lee listo|rama 3: lee listo|rama 4: lee listo|rama 5: lee listo" data-pref="" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 bifurcación por texto</text><text class="s" x="16" y="43">cada una graba solo 3 mil</text></g>
 <g class="nd" data-dwell="1200" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 5 respuestas separadas</text><text class="s" x="16" y="43">opiniones independientes</text></g>
 <g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,10 a 0,17</text><text class="s" x="16" y="43">cada rama: US$ 0,016</text></g>
 <text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
@@ -573,7 +573,7 @@
       <p class="bom">Para tareas que necesitan ser independientes: los votos de un juez, las opiniones de lectores distintos.</p>
       <p>Se abre una sesión base una vez, con las instrucciones fijas. Cada tarea nace de ella como una rama (Claude Code tiene una opción propia para eso). La rama ya encuentra la entrada lista en la memoria rápida y paga solo su parte. Una rama no ve lo que respondió la otra.</p>
       <p class="analogia"><b>Como en el día a día:</b> un examen impreso una vez y fotocopiado para cada alumno. Nadie reescribe el enunciado, y nadie copia del compañero.</p>
-      <ul class="chips"><li>rama: US$ 0,016 contra US$ 0,09 de una sesión nueva (5,5×)</li><li>base reutilizada hasta por 1 h</li><li>5 textos: 2,6× a 4,6× más barato</li></ul>
+      <ul class="chips"><li>rama: US$ 0,016 contra US$ 0,084 de una sesión nueva típica (5×)</li><li>base reutilizada por hasta 1 h</li><li>5 textos: 2,5× a 4,2× más barato</li></ul>
       </div>
     </article>
 
@@ -592,7 +592,7 @@
       <p class="num">Forma 4 · retomar la misma sesión</p>
       <h3>Una conversación que sigue de tarea en tarea</h3>
       <p class="bom">Funciona, pero la conversación crece y las tareas se ven entre sí.</p>
-      <p>Cada tarea nueva continúa la misma sesión. Salió 2,8 veces más barato que la forma de hoy. Pero cada respuesta ve las anteriores, y el contexto aumenta con cada tarea. Sirve para una secuencia corta de tareas ligadas entre sí; para opiniones independientes, la bifurcación es mejor.</p>
+      <p>Cada tarea nueva continúa la misma sesión. Salió 2,8 veces más barato que la forma de hoy. Pero cada respuesta ve las anteriores, y el contexto aumenta con cada tarea. Sirve para una secuencia corta de tareas relacionadas entre sí; para opiniones independientes, la bifurcación es mejor.</p>
       <p class="analogia"><b>Como en el día a día:</b> un mismo empleado para toda la fila. Rápido, pero recuerda al cliente anterior.</p>
       </div>
     </article>
@@ -613,8 +613,8 @@
       <div class="jl-txt">
       <p class="num">Formas 5 a 11 · sin ganancia</p>
       <h3>Lo que parecía ayudar y no ayudó</h3>
-      <p class="bom">Seis ideas buenas en el papel quedaron iguales a la forma de hoy. Una quedó peor.</p>
-      <p>Correr todas en la misma carpeta, una a la vez, esperar 10 segundos después de la primera, lanzar la primera sola y las demás después (en escalera), quitar la fecha y la carpeta del comienzo de las instrucciones, desactivar la lista de habilidades o cambiar las instrucciones por una línea: nada de eso cambió la cuenta. Lanzar las 5 al mismo tiempo costó 18% más.</p>
+      <p class="bom">Cinco ideas buenas en el papel quedaron iguales a la forma de hoy. Dos quedaron peores.</p>
+      <p>Correr todas en la misma carpeta, una a la vez, esperar 10 segundos después de la primera, soltar la primera sola y las demás después (en escalera), quitar la fecha y la carpeta del comienzo de las instrucciones, o desactivar la lista de habilidades (los comandos extra que carga Claude Code): nada de eso cambió la cuenta. Soltar las 5 al mismo tiempo costó 18% más, y cambiar las instrucciones de Claude Code por una línea costó 21% más.</p>
       <p class="analogia"><b>Como en el día a día:</b> llamar a los cinco taxis en fila, o desde la misma esquina, no cambia el banderazo. Solo cambia si es un solo taxi.</p>
       </div>
     </article>
@@ -622,17 +622,17 @@
 
   <div class="tabela-wrap">
   <table class="tabela">
-    <thead><tr><th>Forma (5 textos)</th><th>Sesiones</th><th>Costo (US$)</th><th>Frente a hoy</th></tr></thead>
+    <thead><tr><th>Forma (5 textos)</th><th>Sesiones</th><th>Costo (US$)</th><th>Contra hoy</th></tr></thead>
     <tbody>
       <tr><th>Hoy: una sesión por texto, carpetas distintas</th><td>5</td><td>0,42 a 0,46</td><td>—</td></tr>
       <tr><th>Misma carpeta, una a la vez</th><td>5</td><td>0,43</td><td>igual</td></tr>
       <tr><th>Todas al mismo tiempo</th><td>5</td><td>0,54</td><td>18% peor</td></tr>
-      <tr><th>En escalera (la 1ª sola)</th><td>5</td><td>0,44</td><td>igual</td></tr>
-      <tr><th>Pausa de 10 s después de la 1ª</th><td>5</td><td>0,43</td><td>igual</td></tr>
+      <tr><th>En escalera (la 1.ª sola)</th><td>5</td><td>0,44</td><td>igual</td></tr>
+      <tr><th>Pausa de 10 s después de la 1.ª</th><td>5</td><td>0,43</td><td>igual</td></tr>
       <tr><th>Sin la parte dinámica al comienzo</th><td>5</td><td>0,44</td><td>igual</td></tr>
       <tr><th>Retomar la misma sesión</th><td>1</td><td>0,16</td><td>2,8× menos</td></tr>
-      <tr><th>Base y bifurcaciones</th><td>1 + 5 ramas</td><td>0,10 a 0,17</td><td>2,6× a 4,6× menos</td></tr>
-      <tr><th>Lote: los 5 en un pedido</th><td>1</td><td>0,087 a 0,093</td><td>4,6× a 5,2× menos</td></tr>
+      <tr><th>Base y bifurcaciones</th><td>1 + 5 ramas</td><td>0,10 a 0,17</td><td>2,5× a 4,2× menos</td></tr>
+      <tr><th>Lote: los 5 en un pedido</th><td>1</td><td>0,087 a 0,093</td><td>4,8× a 4,9× menos</td></tr>
     </tbody>
   </table>
   </div>
@@ -646,12 +646,12 @@
 
   <div class="questao" id="porque">
   <h3 class="q-tit"><span>1</span>¿Por qué abrir una sesión cuesta tanto?</h3>
-  <p class="sub">La IA guarda en una memoria rápida (el caché) el comienzo del pedido que ya vio. Leer de ahí cuesta una décima parte. Pero solo la reutiliza si el comienzo es exactamente igual, letra por letra.</p>
+  <p class="sub">La IA guarda en una memoria rápida (el caché) el comienzo del pedido que ya vio. Leer de ahí cuesta una décima parte. Pero solo lo reutiliza si el comienzo es exactamente igual, letra por letra.</p>
   <div class="duas">
     <div class="bloco">
       <h3>Lo que mostró la prueba</h3>
-      <p>El mismo texto en carpetas distintas: la segunda sesión leyó todo listo. Texto nuevo en la misma carpeta: grabó los 21 mil de nuevo. O sea, en una sesión nueva el texto de la tarea entra antes de un bloque fijo grande. Si cambia la tarea, el bloque entero se graba otra vez.</p>
-      <p class="medido">Texto repetido: graba 3 mil. Texto nuevo: graba 21 mil. Medido el 03/12/2026.</p>
+      <p>Mismo texto en carpetas distintas: la segunda sesión leyó todo listo. Texto nuevo en la misma carpeta: grabó los 21 mil de nuevo. Es decir, en una sesión nueva el texto de la tarea entra antes de un bloque fijo grande. Si cambia la tarea, todo el bloque se graba otra vez.</p>
+      <p class="medido">Texto repetido: graba 3 mil. Texto nuevo: graba 21 mil. Medido en una ronda de verificación el 03/12/2026 (números en el repositorio).</p>
     </div>
     <div class="bloco">
       <h3>Por qué el lote y la rama se escapan</h3>
@@ -659,7 +659,7 @@
       <p class="medido">Rama: lee 26,7 mil listos y graba solo 3,4 mil.</p>
     </div>
   </div>
-  <p class="analogia"><b>Como en el día a día:</b> un formulario en que el nombre va en la primera línea. Si cambia el nombre, la oficina vuelve a copiar el formulario completo. Si el nombre fuera en la última línea, la copia de arriba serviría para todos.</p>
+  <p class="analogia"><b>Como en el día a día:</b> un formulario en el que el nombre va en la primera línea. Si cambia el nombre, la oficina vuelve a copiar el formulario completo. Si el nombre fuera en la última línea, la copia de arriba serviría para todos.</p>
   </div>
 
   <div class="questao" id="erros">
@@ -667,7 +667,7 @@
   <p class="sub">Antes de las pruebas, creíamos saber la causa. Tres suposiciones cayeron, y quedan aquí para que nadie las repita.</p>
   <ul class="corr">
     <li><s>"La carpeta distinta de cada video rompe la memoria rápida."</s><b>No la rompe.</b> El mismo texto en tres carpetas nuevas leyó todo listo.</li>
-    <li><s>"Lanzar todas al mismo tiempo es el gran problema; en fila o en escalera se resuelve."</s><b>En fila o en escalera quedó igual.</b> Al mismo tiempo quedó 18% peor, pero lo principal es la entrada que se paga en cada sesión.</li>
+    <li><s>"Soltar todas al mismo tiempo es el gran problema; en fila o en escalera se resuelve."</s><b>En fila o en escalera quedó igual.</b> Al mismo tiempo quedó 18% peor, pero lo principal es la entrada que se paga en cada sesión.</li>
     <li><s>"Quitar la fecha y la carpeta del comienzo de las instrucciones hace que las sesiones compartan la memoria."</s><b>No cambió nada en esta tarea.</b></li>
   </ul>
   <p class="mut">La primera ronda de pruebas parecía mostrar la misma carpeta 5 veces más barata. Era un error: los textos ya se habían usado antes y estaban listos en la memoria. La segunda ronda empezó cada forma con la memoria vacía, y esa es la que vale.</p>
@@ -683,7 +683,7 @@
     </div>
     <div class="bloco">
       <h3>Rama: cuando cada opinión tiene que ser independiente</h3>
-      <p>El juez que vota 3 veces si el video retiene a la persona, los 5 lectores simulados (personas). Si uno viera el voto del otro, el voto pierde su valor. La rama mantiene a cada uno solo y aun así paga solo su parte.</p>
+      <p>El juez que vota 3 veces si el video atrapa a la persona, los 5 lectores simulados (personas). Si uno viera el voto del otro, el voto pierde valor. La rama mantiene a cada uno solo y aun así paga solo su parte.</p>
     </div>
   </div>
   </div>
@@ -705,11 +705,11 @@
     <div class="bloco">
       <h3>La cuenta</h3>
       <p>Sumados, los tres cambios recortarían unos <b>247 millones de equivalente por semana</b>: el 22% de lo que gastan las rutinas, lo que equivale al 13% del gasto total de la semana, contando las conversaciones.</p>
-      <p class="medido">Es una estimación: usa el recorte medido en la traducción. En los lectores y el juez, la sesión base lleva el guion y las imágenes del video, y eso aún debe medirse en el sistema real.</p>
+      <p class="medido">Es una estimación: usa el recorte medido en la traducción. En los lectores y el juez, la sesión base lleva el guion y las imágenes del video, y eso todavía necesita medirse en el sistema real.</p>
     </div>
     <div class="bloco">
       <h3>El techo y lo que falta revisar</h3>
-      <p>Incluso si abrir una sesión costara cero en estas tres rutinas, la ganancia máxima sería de 416 millones, el 22% del gasto total. La mitad del gasto de las rutinas (576 millones) está en tareas largas de otros tipos, en las que abrir pesa solo el 29%. Necesitan otro análisis.</p>
+      <p>Incluso si abrir una sesión costara cero en esas tres rutinas, la ganancia máxima sería de 416 millones, el 22% del gasto total. La mitad del gasto de las rutinas (576 millones) está en tareas largas de otros tipos, en las que abrir pesa solo el 29%. Necesitan otro análisis.</p>
     </div>
   </div>
   </div>
@@ -732,7 +732,7 @@
       <h3>El estudio no promete</h3>
       <ul class="lista">
         <li><div><strong>El mismo número en tu caso.</strong><span>El tamaño de tus reglas y de tus tareas cambia la cuenta. Por eso el pedido de abajo mide el tuyo.</span></div></li>
-        <li><div><strong>Que juntar sirve para todo.</strong><span>La tarea que opina debe quedar sola (cuestión 3).</span></div></li>
+        <li><div><strong>Que juntar sirva para todo.</strong><span>La tarea que opina necesita quedar sola (cuestión 3).</span></div></li>
         <li><div><strong>El valor de la factura.</strong><span>Los dólares son el precio de lista informado por Claude Code, para comparar. La suscripción no cobra por llamada.</span></div></li>
       </ul>
     </div>
@@ -745,10 +745,10 @@
   <h2>La propuesta, por orden de ganancia y riesgo</h2>
   <ol class="tres">
     <li><p><b>Traducción en lote</b> (el traductor central de INEMA). Varios textos por llamada, verificando que volvió una traducción por texto. Menor riesgo y la prueba ya está hecha. Recorte esperado: 49 millones por semana.</p></li>
-    <li><p><b>Lectores simulados y juez del video en ramas</b> (explicavideo y rtex). Una sesión base por video, con el guion y las imágenes; una rama por lector y por voto. Antes, medir en un video terminado si la nota de los jueces sigue igual. Recorte esperado: 198 millones por semana.</p></li>
+    <li><p><b>Lectores simulados y juez del video en ramas</b> (explicavideo y rtex, los sistemas de video de INEMA). Una sesión base por video, con el guion y las imágenes; una rama por lector y por voto. Antes, medir en un video terminado si la nota de los jueces sigue igual. Recorte esperado: 198 millones por semana.</p></li>
     <li><p><b>Revisar las tareas largas.</b> Separar lo que está en los 576 millones que aún no tienen nombre y repetir el análisis.</p></li>
   </ol>
-  <p class="mut">Cada paso entra solo y se mide en la semana siguiente, con el número de antes y el de después en esta página.</p>
+  <p class="mut">Cada paso entra solo y se mide la semana siguiente, con el número de antes y el de después en esta página.</p>
   <h3 style="margin-top:26px">¿Quieres medir tus rutinas? Pega este pedido en tu IA</h3>
   <div class="pedido">
     <div class="pedido-barra">
@@ -756,7 +756,7 @@
       <button class="btn" id="copiar" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar el pedido</span></button>
     </div>
-<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/sessoes-enxutas (el README y la carpeta kit). Ejecuta medir.py sobre los registros de mi Claude Code y dime, en lenguaje simple, qué rutinas abren más sesiones, cuánto gasta cada una y cuánto de eso es solo para abrir la sesión. Después dime, para cada rutina, si sirve para lote (tareas que no opinan) o para sesión base con bifurcaciones (opiniones que necesitan ser independientes), y cuánto ahorraría por semana. No cambies ningún programa mío antes de mi sí. Con mi sí: ejecuta testar.py con textos de una tarea mía (opciones --textos y --pedido), estima el ahorro de la semana con el gasto que mostró medir.py, y cambia una rutina a la vez, midiendo antes y después.</pre>
+<pre id="pedidoTxt">Lee el repositorio https://github.com/inematds/sessoes-enxutas (el README y la carpeta kit). Ejecuta medir.py en los registros de mi Claude Code y dime, en lenguaje sencillo, qué rutinas abren más sesiones, cuánto gasta cada una y cuánto de eso es solo para abrir la sesión. Después dime, para cada rutina, si sirve para lote (tareas que no opinan) o para sesión base con bifurcaciones (opiniones que deben quedar independientes), y cuánto ahorraría por semana. No cambies ningún programa mío antes de mi sí. Con mi sí: ejecuta testar.py con textos de una tarea mía (opciones --textos y --pedido), estima el ahorro de la semana con el gasto que mostró medir.py, y cambia una rutina a la vez, midiendo antes y después.</pre>
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
@@ -769,7 +769,7 @@
 <!-- ========== VÍDEOS ========== -->
 <section id="video"><div class="wrap">
   <p class="kicker">Videos</p>
-  <h2>¿Prefieres ver?</h2>
+  <h2>¿Prefieres verlo?</h2>
   <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
   <p class="sub">El video de este estudio está en camino. Mientras tanto, los diagramas de arriba cuentan toda la historia.</p>
 </div></section>
@@ -781,22 +781,22 @@
   <div class="numeros">
     <div class="numero"><b>4.426</b><span>sesiones con respuesta en 7 días hasta el 03/12/2026; 4.210 abiertas por rutinas, 216 por personas en la terminal.</span></div>
     <div class="numero"><b>21 mil</b><span>tokens grabados de nuevo en cada sesión nueva con tarea nueva, antes de cualquier trabajo (Sonnet 5.5, 03/12/2026).</span></div>
-    <div class="numero"><b>5×</b><span>más barato traducir 5 títulos en un solo pedido: US$ 0,09 contra US$ 0,42 a 0,46, en 3 rondas.</span></div>
-    <div class="numero"><b>5,5×</b><span>más barata cada rama de una sesión base (US$ 0,016) que una sesión nueva (US$ 0,09).</span></div>
+    <div class="numero"><b>4,8×</b><span>más barato traducir 5 títulos en un solo pedido: US$ 0,09 contra US$ 0,42 a 0,46, en 3 rondas.</span></div>
+    <div class="numero"><b>5×</b><span>más barata cada rama de una sesión base (US$ 0,016) que una sesión nueva típica (US$ 0,084).</span></div>
   </div>
-  <p class="sub">Cada forma se ejecutó una vez con la memoria rápida vacía; la de hoy, el lote y la de base y ramas se ejecutaron dos veces más, con textos nuevos, y quedaron en el mismo rango. Dos llamadas de la primera ronda vinieron con 3 mil tokens más sin motivo claro. Los números brutos de cada llamada están en el repositorio.</p>
+  <p class="sub">Cada forma se ejecutó una vez con la memoria rápida vacía; la de hoy, el lote y la de base y ramas se ejecutaron dos veces más, con textos nuevos, y quedaron en el mismo rango. En la ronda "todas al mismo tiempo", dos llamadas grabaron unos 11 mil tokens más que las otras, sin motivo claro. Los números brutos de cada llamada están en el repositorio.</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
 <section id="perguntas"><div class="wrap"><div class="col">
   <p class="kicker">Preguntas</p>
-  <h2>Preguntas antes de cambiar</h2>
+  <h2>Preguntas rápidas</h2>
   <div class="faq">
-    <details><summary>¿Esto vale para mis conversaciones en la terminal?</summary><p>Poco. En una conversación, la sesión ya está abierta y cada mensaje lee el historial de la memoria rápida. Ahí lo que pesa es que la conversación crezca: límpiala al cambiar de tema o deja que Claude Code la resuma.</p></details>
-    <details><summary>¿Y un subagente, ese ayudante que la IA abre en medio de la conversación?</summary><p>Es una sesión nueva, con la misma entrada por pagar. Vale la pena cuando la tarea genera mucho para leer y devuelve un resumen corto. Para una tarea pequeña, hazla en la propia conversación.</p></details>
-    <details><summary>¿Mantener la memoria rápida activa con un mensaje cada 50 minutos lo resuelve?</summary><p>En una conversación larga que vas a retomar, ayuda. En las rutinas, no: cada tarea nueva regraba la entrada de todos modos, porque el texto nuevo viene antes del bloque fijo.</p></details>
-    <details><summary>¿Necesito clave de API?</summary><p>No. Todo se midió y probó con suscripción, llamando a Claude Code como lo hacen las rutinas.</p></details>
-    <details><summary>¿Cuánto costó hacer las pruebas?</summary><p>Las pruebas registradas en el repositorio suman US$ 4,70 a precio de lista. Con las rondas de verificación, fueron unos 110 pedidos cortos a Sonnet 5.5, cerca de US$ 7, todo con la suscripción.</p></details>
+    <details><summary>¿Esto vale para mis conversaciones en la terminal?</summary><p>Poco. En una conversación, la sesión ya está abierta y cada mensaje lee el historial de la memoria rápida. Ahí lo que pesa es que la conversación crezca: limpia la conversación al cambiar de tema o deja que Claude Code la resuma.</p></details>
+    <details><summary>¿Y el subagente, ese ayudante que la IA abre en medio de la conversación?</summary><p>Es una sesión nueva, con la misma entrada por pagar. Vale la pena cuando la tarea genera mucho para leer y devuelve un resumen corto. Para una tarea pequeña, hazla en la propia conversación.</p></details>
+    <details><summary>¿Mantener la memoria rápida encendida con un mensaje cada 50 minutos lo resuelve?</summary><p>En una conversación larga que vas a retomar, ayuda. En las rutinas, no: cada tarea nueva vuelve a grabar la entrada de todos modos, porque el texto nuevo viene antes del bloque fijo.</p></details>
+    <details><summary>¿Necesito clave de API?</summary><p>No. Todo se midió y se probó con la suscripción, llamando a Claude Code como lo hacen las rutinas.</p></details>
+    <details><summary>¿Cuánto costó hacer las pruebas?</summary><p>Las pruebas registradas en el repositorio suman US$ 4,66 a precio de lista. Con las rondas de verificación, fueron unos 110 pedidos cortos a Sonnet 5.5, cerca de US$ 7, todo con la suscripción.</p></details>
   </div>
 </div></div></section>
 
