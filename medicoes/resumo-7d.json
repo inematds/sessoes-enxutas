@@ -1,0 +1,46 @@
+{
+ "janela": "7 dias até 03/12/2026 ~12:00",
+ "sessoes": 4426,
+ "sessoes_rotina": 4210,
+ "sessoes_terminal": 216,
+ "pedidos": 43002,
+ "equiv_mi": 1871.9,
+ "rotinas_por_tipo": {
+  "outro": {
+   "sessoes": 648,
+   "equiv_mi": 576.4,
+   "pct_rotinas": 51.7,
+   "grava_por_sessao": 128132,
+   "pct_abertura": 29
+  },
+  "persona": {
+   "sessoes": 1292,
+   "equiv_mi": 198.7,
+   "pct_rotinas": 17.8,
+   "grava_por_sessao": 73090,
+   "pct_abertura": 95
+  },
+  "juiz_qa_viral": {
+   "sessoes": 1116,
+   "equiv_mi": 189.7,
+   "pct_rotinas": 17.0,
+   "grava_por_sessao": 74718,
+   "pct_abertura": 88
+  },
+  "traducao": {
+   "sessoes": 1112,
+   "equiv_mi": 81.0,
+   "pct_rotinas": 7.3,
+   "grava_por_sessao": 27345,
+   "pct_abertura": 75
+  },
+  "ficha": {
+   "sessoes": 62,
+   "equiv_mi": 69.4,
+   "pct_rotinas": 6.2,
+   "grava_por_sessao": 200165,
+   "pct_abertura": 36
+  }
+ },
+ "nota": "tipo = 1ª mensagem da sessão; outro = não classificado"
+}

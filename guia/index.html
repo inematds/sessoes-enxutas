@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<!--
+  Guia (PT) do estudo "Sessões enxutas". Versões: en/ e es/. Números: medicoes/ (03/12/2026) e README.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sessões enxutas — o custo de abrir sessão no Claude Code, medido</title>
+<meta name="description" content="Estudo grátis do INEMA. Nas rotinas automáticas, cada tarefa abre uma sessão nova do Claude Code e paga uns 21 mil tokens só para começar. Medimos 4.426 sessões e testamos 11 jeitos: juntar cortou o custo até 5 vezes.">
+<meta property="og:title" content="Sessões enxutas">
+<meta property="og:description" content="Sua rotina abre sessões. Cada uma paga a entrada. Juntar corta 5 vezes. Estudo grátis no inema.club, direto na internet.">
+<meta property="og:image" content="https://inematds.github.io/sessoes-enxutas/guia/assets/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+  /* --- sessoes-enxutas: barras medidas --- */
+  .barras{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .barras .tit{font:600 .8rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+  .barra{display:grid;grid-template-columns:118px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:.88rem}
+  .barra .trilho{background:var(--bg2);border:1px solid var(--line);border-radius:7px;height:20px;overflow:hidden}
+  .barra .trilho i{display:block;height:100%;width:0;background:var(--fill);border-radius:6px;transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
+  .barra.cinza .trilho i{background:var(--dash)}
+  .barra b{font:600 .88rem Sora,sans-serif;text-align:right}
+  .barras.vis .barra .trilho i{width:var(--w)}
+  @media (prefers-reduced-motion:reduce){.barra .trilho i{transition:none;width:var(--w)}}
+  .barras .nota{color:var(--mut);font-size:.82rem;margin:0}
+  .corr{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .corr li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .corr li s{color:var(--mut)}
+  .corr li b{display:block}
+  /* padrão v2 (27/11 e 02/12/2026): manchete em 3 linhas, banner no topo */
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  @media (max-width:900px){.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}
+  .hero .f2,.hero .f1{align-self:start}
+  .quem{grid-template-columns:150px minmax(0,1fr)}
+  .quem .tag{white-space:normal}
+  @media (max-width:480px){.quem{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/sessoes-enxutas/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/sessoes-enxutas/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/sessoes-enxutas/guia/es/">
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções">
+    <a href="#jeitos">Jeitos testados</a><a href="#importantes">Questões</a><a href="#comecar">Proposta</a><a href="#prova">Medido</a>
+  </nav>
+  <span class="lang" aria-label="Idioma">
+    <a class="on" href="./" aria-current="true">PT</a>
+    <a href="en/">EN</a>
+    <a href="es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="vigia">Sessões enxutas</span> <span class="esp">o custo de abrir sessão no Claude Code</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">Sua rotina abre sessões.</span> <span class="l">Cada uma paga a entrada.</span> <span class="l"><em>Juntar corta até 5 vezes.</em></span></span>
+    </h1>
+    <p class="lead">O limite do Claude acaba antes da hora, e uma parte grande vem das rotinas automáticas: cada tarefa abre uma sessão nova, que carrega uns 30 mil tokens (os pedaços de texto pelos quais o limite é contado) antes de começar. Nos sistemas do INEMA, as rotinas são 60% do gasto. Juntar as tarefas cortou até 5 vezes o custo de cada leva; na semana, o corte estimado é de 13% do total.</p>
+  </div>
+  <figure class="f2"><img src="assets/banner.jpg" alt="Sessões enxutas: o limite rende mais quando a rotina abre menos sessões" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copiar o pedido e começar
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#jeitos">Ver os jeitos testados</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Estudo aberto e grátis, com os programas de medir e testar.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Para quem usa o Claude Code pela assinatura. Nada aqui usa chave de API.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Medido: traduzir 5 títulos em 5 sessões custou US$ 0,42; numa sessão só, US$ 0,09.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="assets/hero.jpg" alt="Pessoa com a mão sobre o notebook fechado, ao lado de uma ampulheta" width="1000" height="667"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">Em uma frase</p>
+  <p class="frase"><strong>Você quer que o limite do Claude dure a semana, mesmo com rotinas rodando sozinhas.</strong> Este estudo mede onde o limite vai nos sistemas da INEMA, testa 11 jeitos de abrir as sessões com tarefas de verdade e propõe as mudanças com número:</p>
+  <ul class="tres-j">
+    <li><b>medir</b>: quanto cada rotina gasta e quanto disso é só para abrir;</li>
+    <li><b>juntar</b>: várias tarefas parecidas num pedido só (o lote);</li>
+    <li><b>bifurcar</b>: uma sessão pronta que vira várias, sem uma ver a outra.</li>
+  </ul>
+  <p class="mut">Os custos em dólar são o preço de tabela que o próprio Claude Code informa. Na assinatura você não paga por chamada, mas o limite gasta junto com esse consumo.</p>
+</div></div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Para quem</p>
+  <h2>É para você se…</h2>
+  <div class="publicos">
+    <article class="pub"><img src="assets/quem-criador.jpg" alt="Criador de conteúdo olha o celular com o aviso de limite enquanto vídeos renderizam atrás dele" loading="lazy" width="760" height="506">
+      <h3>Seu limite acaba no meio da semana</h3>
+      <p>Você tem vídeo, tradução ou relatório rodando sozinho e o aviso de "90% usado" chega cedo. Aqui você descobre quanto disso é trabalho e quanto é só abrir sessão.</p>
+      <p class="usa">Usa: <b>medir</b></p></article>
+    <article class="pub"><img src="assets/quem-dev.jpg" alt="Desenvolvedora organiza muitos terminais abertos numa fila" loading="lazy" width="760" height="506">
+      <h3>Você monta rotinas com o Claude Code</h3>
+      <p>Seu programa chama o Claude Code uma vez por tarefa. Aqui está o que muda a conta, com o teste para repetir no seu caso, e o que parece ajudar mas não ajuda.</p>
+      <p class="usa">Usa: <b>juntar e bifurcar</b></p></article>
+    <article class="pub"><img src="assets/quem-gestor.jpg" alt="Gestora aponta um gráfico de gasto caindo numa sala de reunião" loading="lazy" width="760" height="506">
+      <h3>Você decide onde mexer</h3>
+      <p>Quer saber qual mudança vale a pena antes de pedir a alguém. A proposta vem com o gasto de cada rotina, o corte esperado e o teto do ganho.</p>
+      <p class="usa">Usa: <b>a proposta</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA (o estudo) ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="assets/banner-grade.jpg" alt="As partes do estudo: medir, o custo de abrir, os jeitos testados, lote e bifurcação, proposta e nova medição" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">Como funciona</p>
+  <h2>O estudo em 4 passos</h2>
+  <p class="sub">Primeiro medir, depois testar com tarefas de verdade, e só então propor a mudança. Ela entra num sistema por vez e é medida de novo.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>Medir onde o limite vai</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Abre o relatório de uso do próprio Claude Code e lê os registros das sessões da semana.</p></div>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Soma quanto cada sistema gastou e quanto disso foi só para abrir a sessão.</p></div>
+      <p class="porque"><span>Por quê</span>Sem medir, a gente corta o que aparece, não o que pesa.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>Testar jeitos de abrir</h3></header>
+      <div class="quem"><span class="tag vigia">O programa</span><p>Faz a mesma tarefa (traduzir 5 títulos) de 11 jeitos e guarda o custo que o Claude Code informa em cada chamada.</p></div>
+      <p class="porque"><span>Por quê</span>Ideia que parece boa precisa de número. Várias não passaram no teste.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>Propor com número</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Cruza o gasto de cada rotina com o corte medido e calcula quanto cada mudança economiza na semana.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Escolhe por onde começar.</p></div>
+      <p class="porque"><span>Por quê</span>A mudança começa onde o ganho é maior e o risco é menor.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>Aplicar e medir de novo</h3></header>
+      <div class="quem"><span class="tag ia">A IA</span><p>Muda um sistema por vez e mede a semana seguinte.</p></div>
+      <div class="quem"><span class="tag">Você</span><p>Confere se a qualidade continuou a mesma. Se não baixou o gasto, volta atrás.</p></div>
+      <p class="porque"><span>Por quê</span>O número de antes e o de depois ficam lado a lado nesta página.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== OS JEITOS TESTADOS ========== -->
+<section id="jeitos"><div class="wrap">
+  <p class="kicker">Os jeitos testados</p>
+  <h2>11 jeitos de abrir. Três mudam a conta.</h2>
+  <p class="sub">Mesma tarefa em todos: traduzir 5 títulos curtos, com o mesmo modelo (Sonnet 5.5), pela assinatura, em 03/12/2026. Cada jeito começou com a memória rápida do modelo vazia, como na primeira leva de uma rotina.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Hoje</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do jeito de hoje: cada texto abre uma sessão nova, cada sessão grava de novo uns 21 mil tokens, a conta fica em 42 centavos de dólar para 5 textos">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">cada texto, uma sessão</text>
+<text class="lb" x="46" y="210">e cada uma paga a entrada</text>
+<text class="lb" x="46" y="322">as 5 somadas</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · 5 textos para traduzir</text><text class="s" x="16" y="43">o programa chama a IA 5 vezes</text></g>
+<g class="nd wait" data-dwell="3400" data-checks="sessão 1: grava 21 mil|sessão 2: grava 21 mil|sessão 3: grava 21 mil|sessão 4: grava 21 mil|sessão 5: grava 21 mil" data-pref="" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 5 sessões novas</text><text class="s" x="16" y="43">cada uma carrega tudo de novo</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 5 respostas</text><text class="s" x="16" y="43">uns 20 tokens cada</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,42 a 0,46</text><text class="s" x="16" y="43">quase tudo foi para abrir</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 1 · o de hoje</p>
+      <h3>Uma sessão por tarefa</h3>
+      <p class="bom">É como as rotinas da INEMA fazem hoje: tradução, juízes de vídeo, leitores simulados.</p>
+      <p>Cada sessão nova carrega cerca de 30 mil tokens antes de ler a tarefa: as instruções do Claude Code, as suas regras (o arquivo CLAUDE.md) e o resto do contexto. Uns 9 mil vêm prontos da memória rápida (o cache). Os outros 21 mil são gravados de novo, a cada tarefa, e gravar custa 20 vezes o que custa ler da memória rápida.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> chamar um táxi para cada sacola do mercado. A corrida é curta, mas a bandeirada é cobrada cinco vezes.</p>
+      <ul class="chips"><li>~21 mil tokens gravados por sessão</li><li>resposta: ~20 tokens</li><li>3 rodadas: US$ 0,42 a 0,46</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Lote</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama do lote: os 5 textos vão num pedido só, uma sessão grava a entrada uma vez, volta uma resposta com 5 linhas, a conta fica em 9 centavos de dólar">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">um pedido com os 5</text>
+<text class="lb" x="46" y="210">a entrada é paga uma vez</text>
+<text class="lb" x="46" y="322">confere: 5 linhas, na ordem</text>
+<g class="nd" data-dwell="900" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · 5 textos juntos</text><text class="s" x="16" y="43">um por linha, num pedido só</text></g>
+<g class="nd" data-dwell="1400" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 sessão</text><text class="s" x="16" y="43">grava 21 mil uma vez</text></g>
+<g class="nd wait" data-dwell="2000" data-checks="linha 1 ✓|linha 2 ✓|linha 3 ✓|linha 4 ✓|linha 5 ✓" data-pref="" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 1 resposta</text><text class="s" x="16" y="43">as 5 traduções separadas</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,087 a 0,093</text><text class="s" x="16" y="43">4,6 a 5,2 vezes menos</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 2 · o lote</p>
+      <h3>Várias tarefas num pedido só</h3>
+      <p class="bom">Para tarefas parecidas e que não precisam ser independentes: traduzir títulos, legendas, descrições.</p>
+      <p>A entrada é paga uma vez e serve para todas. Com 5 textos o custo caiu para um quinto; com 30, o ganho cresce, porque a entrada continua a mesma e só a resposta aumenta. Nas duas repetições, as 5 traduções voltaram certas, uma por linha, na ordem.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> um táxi só para todas as sacolas. Uma bandeirada, a mesma corrida.</p>
+      <ul class="chips"><li>4,6× a 5,2× mais barato com 5 textos</li><li>3 rodadas, todas com as 5 linhas certas</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>Base e bifurcações</span><button type="button" data-btn>Pausar</button></div>
+<svg viewBox="0 0 360 450" role="img" aria-label="Diagrama da sessão base com bifurcações: uma sessão base grava as instruções uma vez, cada texto vira uma bifurcação que lê a base pronta, nenhuma vê as outras, a conta fica entre 10 e 17 centavos de dólar">
+<line class="lnk" x1="30" y1="76" x2="30" y2="374"/>
+<text class="lb" x="46" y="104">a entrada fica pronta</text>
+<text class="lb" x="46" y="210">cada texto num galho</text>
+<text class="lb" x="46" y="322">uma não vê a outra</text>
+<g class="nd" data-dwell="1200" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · Sessão base</text><text class="s" x="16" y="43">instruções fixas, grava 21 mil uma vez</text></g>
+<g class="nd wait" data-dwell="3400" data-checks="galho 1: lê pronto|galho 2: lê pronto|galho 3: lê pronto|galho 4: lê pronto|galho 5: lê pronto" data-pref="" transform="translate(30,124)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · 1 bifurcação por texto</text><text class="s" x="16" y="43">cada uma grava só 3 mil</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,240)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · 5 respostas separadas</text><text class="s" x="16" y="43">opiniões independentes</text></g>
+<g class="nd" data-dwell="1500" transform="translate(30,346)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · US$ 0,10 a 0,17</text><text class="s" x="16" y="43">cada galho: US$ 0,016</text></g>
+<text class="ping" x="180" y="436" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 3 · base e bifurcações</p>
+      <h3>Uma sessão pronta que vira várias</h3>
+      <p class="bom">Para tarefas que precisam ser independentes: os votos de um juiz, as opiniões de leitores diferentes.</p>
+      <p>Uma sessão base é aberta uma vez, com as instruções fixas. Cada tarefa nasce dela como um galho (o Claude Code tem uma opção própria para isso). O galho já encontra a entrada pronta na memória rápida e paga só a parte dele. Um galho não vê o que o outro respondeu.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> uma prova impressa uma vez e fotocopiada para cada aluno. Ninguém reescreve o enunciado, e ninguém cola do vizinho.</p>
+      <ul class="chips"><li>galho: US$ 0,016 contra US$ 0,09 de uma sessão nova (5,5×)</li><li>base reaproveitada por até 1 h</li><li>5 textos: 2,6× a 4,6× mais barato</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+        <div class="barras" data-barras>
+          <p class="tit">Custo para 5 textos (US$)</p>
+          <div class="barra"><span>Hoje</span><span class="trilho"><i style="--w:85%"></i></span><b>0,46</b></div>
+          <div class="barra"><span>Retomar a mesma</span><span class="trilho"><i style="--w:30%"></i></span><b>0,16</b></div>
+          <div class="barra"><span>Base e galhos</span><span class="trilho"><i style="--w:32%"></i></span><b>0,17</b></div>
+          <div class="barra"><span>Lote</span><span class="trilho"><i style="--w:17%"></i></span><b>0,09</b></div>
+          <p class="nota">Primeira rodada de cada jeito, com a memória rápida vazia (03/12/2026).</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeito 4 · retomar a mesma sessão</p>
+      <h3>Uma conversa que segue de tarefa em tarefa</h3>
+      <p class="bom">Funciona, mas a conversa cresce e as tarefas se enxergam.</p>
+      <p>Cada tarefa nova continua a mesma sessão. Saiu 2,8 vezes mais barato que o jeito de hoje. Só que cada resposta vê as anteriores, e o contexto aumenta a cada tarefa. Serve para uma sequência curta de tarefas ligadas entre si; para opiniões independentes, a bifurcação é melhor.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> um mesmo atendente para a fila toda. Rápido, mas ele lembra do cliente anterior.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+        <div class="barras" data-barras>
+          <p class="tit">Custo para 5 textos (US$)</p>
+          <div class="barra"><span>Hoje</span><span class="trilho"><i style="--w:85%"></i></span><b>0,46</b></div>
+          <div class="barra cinza"><span>Mesma pasta</span><span class="trilho"><i style="--w:79%"></i></span><b>0,43</b></div>
+          <div class="barra cinza"><span>Em fila, com pausa</span><span class="trilho"><i style="--w:79%"></i></span><b>0,43</b></div>
+          <div class="barra cinza"><span>Em escada</span><span class="trilho"><i style="--w:81%"></i></span><b>0,44</b></div>
+          <div class="barra cinza"><span>Sem a parte dinâmica</span><span class="trilho"><i style="--w:81%"></i></span><b>0,44</b></div>
+          <div class="barra cinza"><span>Todas ao mesmo tempo</span><span class="trilho"><i style="--w:100%"></i></span><b>0,54</b></div>
+          <p class="nota">Também sem ganho, numa tarefa só: sem a lista de habilidades (US$ 0,091, igual à sessão normal com uma tarefa) e com instruções de uma linha (US$ 0,11, pior).</p>
+        </div>
+      </div>
+      <div class="jl-txt">
+      <p class="num">Jeitos 5 a 11 · sem ganho</p>
+      <h3>O que parecia ajudar e não ajudou</h3>
+      <p class="bom">Seis ideias boas no papel ficaram iguais ao jeito de hoje. Uma ficou pior.</p>
+      <p>Rodar todas na mesma pasta, uma de cada vez, esperar 10 segundos depois da primeira, soltar a primeira sozinha e as outras depois (em escada), tirar a data e a pasta do começo das instruções, desligar a lista de habilidades ou trocar as instruções por uma linha: nada disso mudou a conta. Soltar as 5 ao mesmo tempo custou 18% a mais.</p>
+      <p class="analogia"><b>Como no dia a dia:</b> chamar os cinco táxis em fila, ou da mesma esquina, não muda a bandeirada. Só muda se for um táxi.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Jeito (5 textos)</th><th>Sessões</th><th>Custo (US$)</th><th>Contra hoje</th></tr></thead>
+    <tbody>
+      <tr><th>Hoje: uma sessão por texto, pastas diferentes</th><td>5</td><td>0,42 a 0,46</td><td>—</td></tr>
+      <tr><th>Mesma pasta, uma de cada vez</th><td>5</td><td>0,43</td><td>igual</td></tr>
+      <tr><th>Todas ao mesmo tempo</th><td>5</td><td>0,54</td><td>18% pior</td></tr>
+      <tr><th>Em escada (a 1ª sozinha)</th><td>5</td><td>0,44</td><td>igual</td></tr>
+      <tr><th>Pausa de 10 s depois da 1ª</th><td>5</td><td>0,43</td><td>igual</td></tr>
+      <tr><th>Sem a parte dinâmica no começo</th><td>5</td><td>0,44</td><td>igual</td></tr>
+      <tr><th>Retomar a mesma sessão</th><td>1</td><td>0,16</td><td>2,8× menos</td></tr>
+      <tr><th>Base e bifurcações</th><td>1 + 5 galhos</td><td>0,10 a 0,17</td><td>2,6× a 4,6× menos</td></tr>
+      <tr><th>Lote: os 5 num pedido</th><td>1</td><td>0,087 a 0,093</td><td>4,6× a 5,2× menos</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Questões importantes</p>
+  <h2>Quatro perguntas antes de mudar as rotinas</h2>
+
+  <div class="questao" id="porque">
+  <h3 class="q-tit"><span>1</span>Por que abrir sessão custa tanto?</h3>
+  <p class="sub">A IA guarda numa memória rápida (o cache) o começo do pedido que já viu. Ler de lá custa um décimo. Mas ela só reaproveita se o começo for exatamente igual, letra por letra.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>O que o teste mostrou</h3>
+      <p>Mesmo texto em pastas diferentes: a segunda sessão leu tudo pronto. Texto novo na mesma pasta: gravou os 21 mil de novo. Ou seja, numa sessão nova o texto da tarefa entra antes de um bloco fixo grande. Mudou a tarefa, o bloco inteiro é gravado outra vez.</p>
+      <p class="medido">Texto repetido: grava 3 mil. Texto novo: grava 21 mil. Medido em 03/12/2026.</p>
+    </div>
+    <div class="bloco">
+      <h3>Por que o lote e o galho escapam</h3>
+      <p>No lote, a entrada é paga uma vez para todas as tarefas. No galho, a tarefa entra depois da entrada que já ficou pronta na sessão base, então o começo é igual e vem da memória rápida.</p>
+      <p class="medido">Galho: lê 26,7 mil prontos e grava só 3,4 mil.</p>
+    </div>
+  </div>
+  <p class="analogia"><b>Como no dia a dia:</b> um formulário em que o nome vai na primeira linha. Mudou o nome, o cartório recopia o formulário inteiro. Se o nome fosse na última linha, a cópia de cima serviria para todo mundo.</p>
+  </div>
+
+  <div class="questao" id="erros">
+  <h3 class="q-tit"><span>2</span>O que estava errado no caminho</h3>
+  <p class="sub">Antes dos testes, a gente achava que sabia a causa. Três suposições caíram, e ficam aqui para ninguém repetir.</p>
+  <ul class="corr">
+    <li><s>"A pasta diferente de cada vídeo quebra a memória rápida."</s><b>Não quebra.</b> O mesmo texto em três pastas novas leu tudo pronto.</li>
+    <li><s>"Soltar todas ao mesmo tempo é o grande problema; em fila ou em escada resolve."</s><b>Em fila ou em escada ficou igual.</b> Ao mesmo tempo ficou 18% pior, mas o grosso é a entrada paga a cada sessão.</li>
+    <li><s>"Tirar a data e a pasta do começo das instruções faz as sessões dividirem a memória."</s><b>Não mudou nada nesta tarefa.</b></li>
+  </ul>
+  <p class="mut">A primeira rodada de testes parecia mostrar a mesma pasta 5 vezes mais barata. Era engano: os textos já tinham sido usados antes e estavam prontos na memória. A segunda rodada começou cada jeito com a memória vazia, e é essa que vale.</p>
+  </div>
+
+  <div class="questao" id="independencia">
+  <h3 class="q-tit"><span>3</span>Juntar não mistura as opiniões?</h3>
+  <p class="sub">Mistura, e por isso o lote não serve para tudo.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Lote: quando a tarefa não opina</h3>
+      <p>Traduzir, resumir, extrair dados. A resposta de um texto não muda a do outro. Aqui o lote é o mais barato.</p>
+    </div>
+    <div class="bloco">
+      <h3>Galho: quando cada opinião tem que ser sozinha</h3>
+      <p>O juiz que vota 3 vezes se o vídeo prende a pessoa, os 5 leitores simulados (personas). Se um visse o voto do outro, o voto perde o valor. O galho mantém cada um sozinho e ainda paga só a parte dele.</p>
+    </div>
+  </div>
+  </div>
+
+  <div class="questao" id="quanto">
+  <h3 class="q-tit"><span>4</span>Quanto isso vale na semana?</h3>
+  <p class="sub">Medido nos registros dos sistemas do INEMA, 7 dias até 03/12/2026: 4.426 sessões com resposta, 4.210 delas de rotinas automáticas, que somam 60% do gasto. O peso de cada uma está em "equivalente": tokens com o peso do preço (gravar vale o dobro, ler da memória vale um décimo, responder vale cinco).</p>
+  <div class="barras" data-barras>
+    <p class="tit">Rotinas da semana (milhões de equivalente) e o corte proposto</p>
+    <div class="barra"><span>Leitores simulados</span><span class="trilho"><i style="--w:100%"></i></span><b>199</b></div>
+    <div class="barra"><span>Juiz do vídeo</span><span class="trilho"><i style="--w:95%"></i></span><b>190</b></div>
+    <div class="barra"><span>Tradução</span><span class="trilho"><i style="--w:41%"></i></span><b>81</b></div>
+    <div class="barra cinza"><span>Corte: leitores</span><span class="trilho"><i style="--w:59%"></i></span><b>−117</b></div>
+    <div class="barra cinza"><span>Corte: juiz</span><span class="trilho"><i style="--w:41%"></i></span><b>−81</b></div>
+    <div class="barra cinza"><span>Corte: tradução</span><span class="trilho"><i style="--w:24%"></i></span><b>−49</b></div>
+    <p class="nota">Nos leitores, 95% do gasto é só abrir; no juiz, 88%; na tradução, 75%.</p>
+  </div>
+  <div class="duas">
+    <div class="bloco">
+      <h3>A conta</h3>
+      <p>Somadas, as três mudanças cortariam uns <b>247 milhões de equivalente por semana</b>: 22% do que as rotinas gastam, o que equivale a 13% do gasto total da semana, contando as conversas.</p>
+      <p class="medido">É estimativa: usa o corte medido na tradução. Nos leitores e no juiz, a sessão base leva o roteiro e as imagens do vídeo, e isso ainda precisa ser medido no sistema de verdade.</p>
+    </div>
+    <div class="bloco">
+      <h3>O teto e o que falta olhar</h3>
+      <p>Mesmo se abrir sessão custasse zero nessas três rotinas, o ganho máximo seria 416 milhões, 22% do gasto total. Metade do gasto das rotinas (576 milhões) está em tarefas longas de outros tipos, em que abrir pesa só 29%. Elas precisam de outra análise.</p>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE MUDAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Antes de mudar</p>
+  <h2>O que você precisa ter, e o que o estudo não promete</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Você precisa de</h3>
+      <ul class="lista sim">
+        <li><div><strong>O Claude Code com a sua assinatura.</strong><span>Os testes chamam o Claude Code como as rotinas chamam. Nenhuma chave de API.</span></div></li>
+        <li><div><strong>Rotinas que chamam a IA sozinhas.</strong><span>Se você só conversa no terminal, o que vale é limpar a conversa ao trocar de assunto, não o lote.</span></div></li>
+        <li><div><strong>Uma semana de registros.</strong><span>O Claude Code guarda cada sessão no seu computador. É de lá que sai a medição.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>O estudo não promete</h3>
+      <ul class="lista">
+        <li><div><strong>O mesmo número no seu caso.</strong><span>O tamanho das suas regras e das suas tarefas muda a conta. Por isso o pedido abaixo mede o seu.</span></div></li>
+        <li><div><strong>Que juntar serve para tudo.</strong><span>Tarefa que opina precisa ficar sozinha (questão 3).</span></div></li>
+        <li><div><strong>O valor da fatura.</strong><span>Os dólares são o preço de tabela informado pelo Claude Code, para comparar. A assinatura não cobra por chamada.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== PROPOSTA / NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">Na prática</p>
+  <h2>A proposta, por ordem de ganho e risco</h2>
+  <ol class="tres">
+    <li><p><b>Tradução em lote</b> (o tradutor central da INEMA). Vários textos por chamada, conferindo que voltou uma tradução por texto. Menor risco e o teste já está feito. Corte esperado: 49 milhões por semana.</p></li>
+    <li><p><b>Leitores simulados e juiz do vídeo em galhos</b> (o explicavideo e o rtex). Uma sessão base por vídeo, com o roteiro e as imagens; um galho por leitor e por voto. Antes, medir num vídeo pronto se a nota dos juízes continua a mesma. Corte esperado: 198 milhões por semana.</p></li>
+    <li><p><b>Olhar as tarefas longas.</b> Separar o que está nos 576 milhões que ainda não têm nome e repetir a análise.</p></li>
+  </ol>
+  <p class="mut">Cada passo entra sozinho e é medido na semana seguinte, com o número de antes e o de depois nesta página.</p>
+  <h3 style="margin-top:26px">Quer medir as suas rotinas? Cole este pedido na sua IA</h3>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+    </div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/sessoes-enxutas (o README e a pasta kit). Rode o medir.py nos registros do meu Claude Code e me diga, em linguagem simples, quais rotinas abrem mais sessões, quanto cada uma gasta e quanto disso é só para abrir a sessão. Depois me diga, para cada rotina, se ela serve para lote (tarefas que não opinam) ou para sessão base com bifurcações (opiniões que precisam ficar independentes), e quanto eu economizaria por semana. Não mude nenhum programa meu antes do meu sim. Com o meu sim: rode o testar.py com textos de uma tarefa minha (opções --textos e --pedido), estime a economia da semana com o gasto que o medir.py mostrou, e mude uma rotina por vez, medindo antes e depois.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Quer só entender, sem rodar nada?</h3><p class="mut">Os diagramas e a tabela acima são o estudo inteiro. Os números brutos de cada chamada estão na pasta de medições do repositório.</p></div>
+    <div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: são três programas pequenos em Python. Estão no repositório <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
+    <div class="bloco"><h3>É técnico?</h3><p class="mut">Como medir, como repetir cada teste e o que cada número quer dizer estão no <a href="https://github.com/inematds/sessoes-enxutas#readme" target="_blank" rel="noopener">README</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Vídeos</p>
+  <h2>Prefere assistir?</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">O vídeo deste estudo está a caminho. Enquanto isso, os diagramas acima contam a história inteira.</p>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Medido</p>
+  <h2>Medido nos sistemas de verdade</h2>
+  <div class="numeros">
+    <div class="numero"><b>4.426</b><span>sessões com resposta em 7 dias até 03/12/2026; 4.210 abertas por rotinas, 216 por pessoas no terminal.</span></div>
+    <div class="numero"><b>21 mil</b><span>tokens gravados de novo a cada sessão nova com tarefa nova, antes de qualquer trabalho (Sonnet 5.5, 03/12/2026).</span></div>
+    <div class="numero"><b>5×</b><span>mais barato traduzir 5 títulos num pedido só: US$ 0,09 contra US$ 0,42 a 0,46, em 3 rodadas.</span></div>
+    <div class="numero"><b>5,5×</b><span>mais barato cada galho de uma sessão base (US$ 0,016) do que uma sessão nova (US$ 0,09).</span></div>
+  </div>
+  <p class="sub">Cada jeito rodou uma vez com a memória rápida vazia; o de hoje, o lote e o de base e galhos rodaram mais duas vezes, com textos novos, e ficaram na mesma faixa. Duas chamadas da primeira rodada vieram com 3 mil tokens a mais sem motivo claro. Os números brutos de cada chamada estão no repositório.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">Perguntas</p>
+  <h2>Perguntas antes de mudar</h2>
+  <div class="faq">
+    <details><summary>Isso vale para as minhas conversas no terminal?</summary><p>Pouco. Numa conversa, a sessão já está aberta e cada mensagem lê o histórico da memória rápida. Ali o que pesa é a conversa crescer: limpe a conversa ao trocar de assunto ou deixe o Claude Code resumi-la.</p></details>
+    <details><summary>E subagente, aquele ajudante que a IA abre no meio da conversa?</summary><p>É uma sessão nova, com a mesma entrada para pagar. Vale quando a tarefa gera muita coisa para ler e devolve um resumo curto. Para tarefa pequena, faça na própria conversa.</p></details>
+    <details><summary>Manter a memória rápida acesa com uma mensagem a cada 50 minutos resolve?</summary><p>Numa conversa longa que você vai retomar, ajuda. Nas rotinas, não: cada tarefa nova regrava a entrada de qualquer jeito, porque o texto novo vem antes do bloco fixo.</p></details>
+    <details><summary>Preciso de chave de API?</summary><p>Não. Tudo foi medido e testado pela assinatura, chamando o Claude Code como as rotinas chamam.</p></details>
+    <details><summary>Quanto custou fazer os testes?</summary><p>Os testes registrados no repositório somam US$ 4,70 em preço de tabela. Com as rodadas de conferência, foram uns 110 pedidos curtos ao Sonnet 5.5, perto de US$ 7, tudo pela assinatura.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>E você: qual rotina sua abre uma sessão para cada tarefa?</h2>
+  <p>Venha contar e ver outros estudos e kits grátis no <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, direto na internet.</p>
+  <div class="cta"><a class="btn" href="#comecar">Ir para o pedido</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Sessões enxutas · estudo do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='sessoes-enxutas-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Tema escuro' : 'Tema claro'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copiado'; av.textContent='Pedido copiado.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Selecione o texto e copie'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pausar',repetir:'Repetir'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+<script>
+/* barras: crescem quando entram na tela (uma vez) */
+(function(){var bs=document.querySelectorAll('[data-barras]');
+  if(!('IntersectionObserver' in window)){bs.forEach(function(b){b.classList.add('vis')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.3});
+  bs.forEach(function(b){io.observe(b)});})();
+</script>
+</body>
+</html>

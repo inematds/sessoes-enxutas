@@ -1,0 +1,555 @@
+{
+ "quando": "2026-12-03 12:39",
+ "modelo": "claude-sonnet-5-5",
+ "titulos": [
+  "Curso grátis: monte seu primeiro agente de IA em uma tarde",
+  "Guia prático: como o Claude Code lembra do seu projeto",
+  "Vídeo novo: o erro que faz seu limite acabar antes do almoço",
+  "Kit aberto: atendimento no WhatsApp que só responde com o site",
+  "Live hoje: perguntas e respostas sobre automação com IA"
+ ],
+ "cenarios": [
+  {
+   "nome": "A_seq_pastas_diferentes",
+   "desc": "Como os motores fazem hoje: 1 sessão por texto, cada uma na pasta do trabalho, uma depois da outra.",
+   "total": {
+    "grava": 113313,
+    "le": 36980,
+    "entrada": 10,
+    "saida": 100,
+    "custo_usd": 0.458,
+    "sessoes": 5,
+    "seg_total": 17.0
+   },
+   "chamadas": [
+    {
+     "grava": 30061,
+     "le": 0,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.120438,
+     "seg": 3.9,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 20812,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.08440650000000001,
+     "seg": 3.4,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project"
+    },
+    {
+     "grava": 20815,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0843985,
+     "seg": 3.2,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 20815,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 22,
+     "custo_usd": 0.0844085,
+     "seg": 3.3,
+     "resposta": "Open Kit: WhatsApp support that answers only from your website"
+    },
+    {
+     "grava": 20810,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 15,
+     "custo_usd": 0.08431849999999999,
+     "seg": 3.2,
+     "resposta": "Live today: Q&A on AI automation"
+    }
+   ]
+  },
+  {
+   "nome": "B_seq_mesma_pasta",
+   "desc": "1 sessão por texto, todas na mesma pasta, uma depois da outra.",
+   "total": {
+    "grava": 105877,
+    "le": 44410,
+    "entrada": 10,
+    "saida": 101,
+    "custo_usd": 0.429,
+    "sessoes": 5,
+    "seg_total": 19.6
+   },
+   "chamadas": [
+    {
+     "grava": 22625,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.0914374,
+     "seg": 4.3,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 20811,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.0843624,
+     "seg": 3.2,
+     "resposta": "Practical guide: how Claude Code remembers your project"
+    },
+    {
+     "grava": 20816,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0844024,
+     "seg": 5.5,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 20814,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 27,
+     "custo_usd": 0.0844544,
+     "seg": 3.4,
+     "resposta": "Open Kit: WhatsApp Support That Only Answers From Your Website"
+    },
+    {
+     "grava": 20811,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 15,
+     "custo_usd": 0.08432239999999999,
+     "seg": 3.2,
+     "resposta": "Live today: Q&A on AI automation"
+    }
+   ]
+  },
+  {
+   "nome": "C_rajada",
+   "desc": "1 sessão por texto, as 5 ao mesmo tempo.",
+   "total": {
+    "grava": 134563,
+    "le": 22302,
+    "entrada": 10,
+    "saida": 104,
+    "custo_usd": 0.5415,
+    "sessoes": 5,
+    "seg_total": 19.8
+   },
+   "chamadas": [
+    {
+     "grava": 22624,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.0914334,
+     "seg": 3.8,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 22620,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.09145740000000001,
+     "seg": 3.7,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project"
+    },
+    {
+     "grava": 22626,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0914614,
+     "seg": 3.6,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 33348,
+     "le": 0,
+     "entrada": 2,
+     "saida": 24,
+     "custo_usd": 0.133636,
+     "seg": 4.3,
+     "resposta": "Open Kit: WhatsApp customer service that answers only from the website"
+    },
+    {
+     "grava": 33345,
+     "le": 0,
+     "entrada": 2,
+     "saida": 17,
+     "custo_usd": 0.133554,
+     "seg": 4.4,
+     "resposta": "Live Today: Q&A on AI Automation"
+    }
+   ]
+  },
+  {
+   "nome": "D_escada",
+   "desc": "A 1ª sozinha até terminar; as outras 4 juntas logo depois.",
+   "total": {
+    "grava": 108442,
+    "le": 45147,
+    "entrada": 10,
+    "saida": 101,
+    "custo_usd": 0.4393,
+    "sessoes": 5,
+    "seg_total": 20.6
+   },
+   "chamadas": [
+    {
+     "grava": 22627,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.09144540000000001,
+     "seg": 3.8,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 20813,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.08441050000000001,
+     "seg": 3.9,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project"
+    },
+    {
+     "grava": 23374,
+     "le": 9978,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0947078,
+     "seg": 5.6,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 20815,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0843985,
+     "seg": 3.9,
+     "resposta": "Open kit: WhatsApp support that answers only from your website"
+    },
+    {
+     "grava": 20813,
+     "le": 9245,
+     "entrada": 2,
+     "saida": 17,
+     "custo_usd": 0.08435050000000001,
+     "seg": 3.4,
+     "resposta": "Live Today: Q&A on AI Automation"
+    }
+   ]
+  },
+  {
+   "nome": "E_seq_pausa_10s",
+   "desc": "Como A, com 10 s de espera depois da 1ª.",
+   "total": {
+    "grava": 105882,
+    "le": 44410,
+    "entrada": 10,
+    "saida": 105,
+    "custo_usd": 0.429,
+    "sessoes": 5,
+    "seg_total": 19.2
+   },
+   "chamadas": [
+    {
+     "grava": 22627,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.09144540000000001,
+     "seg": 3.4,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 20812,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.0844064,
+     "seg": 3.3,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project"
+    },
+    {
+     "grava": 20817,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.08440639999999999,
+     "seg": 3.8,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 20814,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 27,
+     "custo_usd": 0.0844544,
+     "seg": 5.2,
+     "resposta": "Open Kit: a WhatsApp customer service bot that answers only from your website"
+    },
+    {
+     "grava": 20812,
+     "le": 9244,
+     "entrada": 2,
+     "saida": 15,
+     "custo_usd": 0.0843264,
+     "seg": 3.5,
+     "resposta": "Live today: Q&A on AI automation"
+    }
+   ]
+  },
+  {
+   "nome": "F_sem_dinamico",
+   "desc": "Como A, com --exclude-dynamic-system-prompt-sections.",
+   "total": {
+    "grava": 109044,
+    "le": 40238,
+    "entrada": 10,
+    "saida": 101,
+    "custo_usd": 0.4412,
+    "sessoes": 5,
+    "seg_total": 18.8
+   },
+   "chamadas": [
+    {
+     "grava": 22425,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.0906374,
+     "seg": 3.4,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    },
+    {
+     "grava": 21652,
+     "le": 8201,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.0876621,
+     "seg": 3.4,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project"
+    },
+    {
+     "grava": 21659,
+     "le": 8201,
+     "entrada": 2,
+     "saida": 21,
+     "custo_usd": 0.0876701,
+     "seg": 3.3,
+     "resposta": "New video: the mistake that makes your limit run out before lunch"
+    },
+    {
+     "grava": 21655,
+     "le": 8201,
+     "entrada": 2,
+     "saida": 23,
+     "custo_usd": 0.0876741,
+     "seg": 4.0,
+     "resposta": "Open kit: WhatsApp customer service that answers only from the website"
+    },
+    {
+     "grava": 21653,
+     "le": 8201,
+     "entrada": 2,
+     "saida": 15,
+     "custo_usd": 0.0875861,
+     "seg": 4.7,
+     "resposta": "Live today: Q&A on AI automation"
+    }
+   ]
+  },
+  {
+   "nome": "G_lote",
+   "desc": "1 sessão só com os 5 textos juntos.",
+   "total": {
+    "grava": 22739,
+    "le": 7434,
+    "entrada": 2,
+    "saida": 92,
+    "custo_usd": 0.0926,
+    "sessoes": 1,
+    "seg_total": 4.3
+   },
+   "chamadas": [
+    {
+     "grava": 22739,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 92,
+     "custo_usd": 0.0926234,
+     "seg": 4.3,
+     "resposta": "Free course: build your first AI agent in one afternoon\nPractical guide: how Claude Code remembers your project\nNew video: the mistake that makes your limit run out before lunch\nOpen kit: WhatsApp sup"
+    }
+   ]
+  },
+  {
+   "nome": "H_mesma_sessao_resume",
+   "desc": "1 sessão retomada (--resume) para cada texto, um depois do outro.",
+   "total": {
+    "grava": 37475,
+    "le": 131422,
+    "saida": 97,
+    "custo_usd": 0.164,
+    "sessoes": 1
+   },
+   "chamadas": [
+    {
+     "grava": 22620,
+     "le": 7434,
+     "saida": 19,
+     "custo_usd": 0.0914,
+     "resposta": "Free course: build your first AI agent in one afternoon",
+     "custo_acumulado_sessao": 0.0914
+    },
+    {
+     "grava": 5058,
+     "le": 26669,
+     "saida": 19,
+     "custo_usd": 0.0231,
+     "resposta": "Practical guide: how Claude Code remembers your project",
+     "custo_acumulado_sessao": 0.1145
+    },
+    {
+     "grava": 5190,
+     "le": 30125,
+     "saida": 21,
+     "custo_usd": 0.024,
+     "resposta": "New video: the mistake that makes your limit run out before lunch",
+     "custo_acumulado_sessao": 0.1385
+    },
+    {
+     "grava": 4060,
+     "le": 31803,
+     "saida": 23,
+     "custo_usd": 0.0197,
+     "resposta": "Open kit: WhatsApp customer support that only answers using your website",
+     "custo_acumulado_sessao": 0.1582
+    },
+    {
+     "grava": 547,
+     "le": 35391,
+     "saida": 15,
+     "custo_usd": 0.0059,
+     "resposta": "Live today: Q&A on AI automation",
+     "custo_acumulado_sessao": 0.164
+    }
+   ],
+   "nota": "total_cost_usd do --resume é acumulado na sessão; custo por chamada = diferença."
+  },
+  {
+   "nome": "I_sem_skills",
+   "desc": "1 sessão com --disable-slash-commands (sem a lista de skills e comandos).",
+   "total": {
+    "sessoes": 1,
+    "grava": 22610,
+    "le": 7434,
+    "saida": 19,
+    "custo_usd": 0.0914
+   },
+   "chamadas": [
+    {
+     "grava": 22610,
+     "le": 7434,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.09137740000000001,
+     "seg": 3.4,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    }
+   ]
+  },
+  {
+   "nome": "J_sem_skills_sistema_curto",
+   "desc": "1 sessão com --disable-slash-commands + --system-prompt de uma linha.",
+   "total": {
+    "sessoes": 1,
+    "grava": 27576,
+    "le": 0,
+    "saida": 19,
+    "custo_usd": 0.1105
+   },
+   "chamadas": [
+    {
+     "grava": 27576,
+     "le": 0,
+     "entrada": 2,
+     "saida": 19,
+     "custo_usd": 0.110498,
+     "seg": 3.3,
+     "resposta": "Free course: build your first AI agent in one afternoon"
+    }
+   ]
+  },
+  {
+   "nome": "K_base_e_forks",
+   "desc": "1 sessão base aquecida (instruções fixas), depois 1 fork independente (--resume base --fork-session) por texto.",
+   "total": {
+    "sessoes": 6,
+    "grava": 39710,
+    "le": 140814,
+    "saida": 104,
+    "custo_usd": 0.1741
+   },
+   "base": {
+    "grava": 22628,
+    "le": 7434,
+    "saida": 5,
+    "custo_sessao": 0.0913,
+    "resposta": "pronto"
+   },
+   "chamadas": [
+    {
+     "grava": 3418,
+     "le": 26676,
+     "saida": 19,
+     "custo_sessao": 0.1078,
+     "resposta": "Free course: build your first AI agent in one afternoon",
+     "custo_usd": 0.0165
+    },
+    {
+     "grava": 3414,
+     "le": 26676,
+     "saida": 23,
+     "custo_sessao": 0.1079,
+     "resposta": "Practical Guide: How Claude Code Remembers Your Project",
+     "custo_usd": 0.0166
+    },
+    {
+     "grava": 3419,
+     "le": 26676,
+     "saida": 21,
+     "custo_sessao": 0.1079,
+     "resposta": "New video: the mistake that makes your limit run out before lunch",
+     "custo_usd": 0.0166
+    },
+    {
+     "grava": 3417,
+     "le": 26676,
+     "saida": 21,
+     "custo_sessao": 0.1079,
+     "resposta": "Open kit: WhatsApp support that only answers from the website",
+     "custo_usd": 0.0166
+    },
+    {
+     "grava": 3414,
+     "le": 26676,
+     "saida": 15,
+     "custo_sessao": 0.1078,
+     "resposta": "Live today: Q&A on AI automation",
+     "custo_usd": 0.0165
+    }
+   ]
+  }
+ ]
+}

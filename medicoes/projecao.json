@@ -1,0 +1,35 @@
+{
+ "janela": "7 dias até 03/12/2026 12:00",
+ "total_equiv_mi": 1871.9,
+ "rotinas_equiv_mi": 1115.2,
+ "razao_fork_frio": 0.18,
+ "itens": {
+  "traducao": {
+   "sessoes": 1112,
+   "equiv_mi": 81.0,
+   "pct_abertura": 75,
+   "como": "lote de 5 textos",
+   "corte_abertura_pct": 80,
+   "economia_mi": 48.6
+  },
+  "persona": {
+   "sessoes": 1292,
+   "equiv_mi": 198.7,
+   "pct_abertura": 95,
+   "como": "sessão base + 5 bifurcações",
+   "corte_abertura_pct": 62,
+   "economia_mi": 117.0
+  },
+  "juiz_qa_viral": {
+   "sessoes": 1116,
+   "equiv_mi": 189.7,
+   "pct_abertura": 88,
+   "como": "sessão base + 3 bifurcações",
+   "corte_abertura_pct": 49,
+   "economia_mi": 81.2
+  }
+ },
+ "economia_total_mi": 246.8,
+ "pct_das_rotinas": 22.1,
+ "pct_do_total": 13.2
+}
