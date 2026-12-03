@@ -56,7 +56,7 @@ janela de 5 h e da semana já foi). Foi ele que deu a pista inicial (sessões si
 pedido). Uso: anotar o `/usage` com data e hora **antes** e **depois** de cada mudança, para confirmar na régua da
 assinatura o que os registros mostram em tokens.
 
-Ele também roda sem a tela interativa: `CLAUDE_CONFIG_DIR=<conta> claude -p "/usage"` (não gasta pedido ao modelo).
+Ele também roda sem a tela interativa: `CLAUDE_CONFIG_DIR=<conta> claude -p "/usage"` (é um comando local; não abre conversa com o modelo).
 Linha de base em `medicoes/usage-2026-12-03.txt`:
 
 | Conta | Semana | Janela de 5 h |
