@@ -69,7 +69,7 @@ O que o `/usage` aponta (máquina inteira, últimos 7 dias, 2.030 sessões; as f
 | Fatia do uso | Sinal | Seção |
 |---|---|---|
 | 69% | muitas sessões ao mesmo tempo (até 60 juntas) | 3 (lote e galhos reduzem o número de sessões) |
-| 59% | sessões que não limpam ao trocar de assunto | 6 |
+| 60% | sessões que não limpam ao trocar de assunto | 6 |
 | 41% | CLAUDE.md global com 9 mil tokens em cada pedido | 4 e 5 |
 | 11% | subagentes `general-purpose` (conferir o modelo deles) | 9 |
 | 5% (13% nas últimas 24 h) | skill `/projetos-landing-guia` (sugere modelo mais barato) | 9 |

@@ -51,6 +51,45 @@ Equivalent = tokens weighted by relative price: input 1; writing to the 5-min ca
 
 ---
 
+## What every session loads before it starts (measured on 12/03/2026)
+
+New session, request "Reply only: ok", Sonnet 5.5, subscription account (`kit/medir-entrada.py`, `medicoes/entrada-config.json`):
+
+| New session | Input tokens |
+|---|---|
+| With tools and skills (as in the terminal) | 47,482 |
+| Without the skills list (`--disable-slash-commands`) | 34,880 |
+| Without tools (`--tools ""`) | 33,309 |
+| Without tools and without CLAUDE.md (`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`) | 12,959 |
+| Without tools and without the personal configuration: global CLAUDE.md, hooks and plugins (`--setting-sources project,local`) | 3,069 |
+| Lean routine: tools + only the security hook (`--settings seguranca.json`) | 16,328 |
+| Lean routine: tools + only the security hook, no skills | 13,054 |
+| Folder with large CLAUDE.md and memory, without tools | 45,377 |
+
+Parts: **rules (CLAUDE.md and memory) ~20 thousand**, **skills list ~12.6 thousand**, **hooks and plugins ~10 thousand**, remainder ~5 thousand. Without tools the skills list doesn't even load; that is why `--disable-slash-commands` changed nothing in the tests without tools.
+
+### What `/usage` points to
+
+`claude -p "/usage"` runs outside the interactive screen (baseline in `medicoes/usage-2026-12-03.txt`). Whole machine, 7 days up to 12/03/2026, 2,030 sessions; the slices overlap:
+
+| Usage slice | What it says | What the study proposes |
+|---|---|---|
+| 69% | many sessions at the same time (up to 60) | batch and branches |
+| 60% | sessions that don't clear when switching topics | `/clear` when switching topics |
+| 41% | global CLAUDE.md with 9 thousand tokens per request | lean CLAUDE.md, in a tree |
+| 11% | `general-purpose` subagents | check their model |
+| 5% | a guide skill (13% in the last 24 h) | parts on a cheaper model |
+
+## Kits (under construction)
+
+The kits measure and propose; nothing changes without the owner's yes and without measuring before and after.
+
+1. **Weekly audit:** the accounts' `/usage` + the load of a new session + what grew (rules, global skills, new routines). It only reads and reports.
+2. **Claude and Codex configuration:** measures rules and skills, separates skills into global, project and reserve, proposes the CLAUDE.md/AGENTS.md in a tree. **Security first: the security rules and hard locks stay in CLAUDE.md and AGENTS.md, and the security hooks never leave.** A test with each lock passes before and after, otherwise the swap doesn't happen.
+3. **Systems optimizer:** finds where a system opens sessions (`claude -p`, `codex exec`, subagents), measures and classifies them as batch, branches or from scratch; proposes the change with an on/off switch.
+
+Full explanation, in 9 sections: [FLUXO-E-PROPOSTA.md](FLUXO-E-PROPOSTA.md).
+
 ## Technical installation
 
 **Prerequisites:** Linux or macOS, Python 3.10+, Claude Code (`claude`) logged in on the subscription. The tests call `claude -p` with `--tools ""` and remove `ANTHROPIC_API_KEY` from the environment.
@@ -63,6 +102,7 @@ Equivalent = tokens weighted by relative price: input 1; writing to the 5-min ca
 | `kit/testar.py` | Runs scenarios A–G with real calls and writes `medicoes/testes.json`. Each scenario starts with a cold cache (unique marker in `--append-system-prompt`). `--textos arquivo.txt` (one text per line) and `--pedido "… {t}"` swap in your own task. Scenarios H–K from the study (resume, no skills, short instructions, base + forks) ran in verification scripts and are recorded in the same `testes.json`. |
 | `kit/repetir.py` | Repeats today × batch × base+forks with new texts and accumulates into `medicoes/repeticoes.json`. Checks that the batch came back with 5 lines. |
 | `medicoes/` | Raw numbers: `testes.json` (each call), `repeticoes.json`, `resumo-7d.json` (the week's base by routine type), `projecao.json`. |
+| `kit/medir-entrada.py` | Measures how many tokens a new session loads in 6 variants (with and without CLAUDE.md, memory, hooks and plugins) and writes `medicoes/entrada-config.json`. |
 | `kit/gerar-imagens.sh` | Generates the cover, banners, and photos for the guide using Codex (`image_gen`). |
 
 **Commands**
@@ -72,6 +112,8 @@ python3 kit/medir.py --dias 7 --top 15              # where the limit goes
 python3 kit/medir.py --sessao <arquivo.jsonl>        # a single session
 python3 kit/testar.py --textos meus.txt --pedido "Traduza para o inglês, responda só a tradução: {t}"
 python3 kit/repetir.py --rodadas 2
+python3 kit/medir-entrada.py medicoes/entrada-config.json   # fixed load of a new session
+claude -p "/usage"                                        # subscription limit, without the interactive screen
 ```
 
 `testar.py` makes ~45 short calls; `repetir.py`, 12 per round. They use up subscription limit (list price: US$4.66 recorded in `medicoes/`; ~US$7 with the verification rounds).
@@ -97,11 +139,12 @@ The base stays in the cache for up to 1 h. A fork's `total_cost_usd` includes th
 | 2 | Measure by system and type | `python3 kit/medir.py --dias 7` | ⚙️ script |
 | 3 | Test the ways of opening | `python3 kit/testar.py` | ⚙️ script (🤖 `claude -p`) |
 | 4 | Repeat the ones that matter | `python3 kit/repetir.py --rodadas 2` | ⚙️ script (🤖 `claude -p`) |
+| 4b | Measure the fixed load | `python3 kit/medir-entrada.py medicoes/entrada-config.json` | ⚙️ script (🤖 `claude -p`) |
 | 5 | Project the cut | `medicoes/projecao.json` | 🧠 session with Nei |
 | 6 | Apply to a routine | batch in `inema-traduz`; base + forks in explicavideo/rtex | 🧠 session with Nei |
 | 7 | Measure the following week and publish before × after | `python3 kit/medir.py --dias 7` + guide | 🧠 session with Nei |
 
-Today the study is at step 5. Steps 6 and 7 are waiting for Nei's yes.
+Today the study is at step 5, with the fixed load measured (4b) and the kits under construction. Steps 6 and 7 are waiting for Nei's yes.
 
 ## Three views
 
@@ -116,3 +159,4 @@ Today the study is at step 5. Steps 6 and 7 are waiting for Nei's yes.
 ## Lessons
 
 - What decides the cache writing in a new session is whether the task text is new, not the folder, the order, or the interval between calls.
+- Skills tests must run with tools enabled: without the Skill tool the list doesn't load and the test shows a false zero gain.

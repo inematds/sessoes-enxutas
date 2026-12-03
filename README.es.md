@@ -51,6 +51,45 @@ Equivalente = tokens ponderados por el precio relativo: entrada 1; escribir en e
 
 ---
 
+## Lo que carga toda sesión antes de empezar (medido el 03/12/2026)
+
+Sesión nueva, pedido "Responda só: ok", Sonnet 5.5, cuenta de la suscripción (`kit/medir-entrada.py`, `medicoes/entrada-config.json`):
+
+| Sesión nueva | Tokens en la entrada |
+|---|---|
+| Con herramientas y skills (como en la terminal) | 47.482 |
+| Sin la lista de skills (`--disable-slash-commands`) | 34.880 |
+| Sin herramientas (`--tools ""`) | 33.309 |
+| Sin herramientas y sin CLAUDE.md (`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`) | 12.959 |
+| Sin herramientas y sin la configuración personal: CLAUDE.md global, hooks y plugins (`--setting-sources project,local`) | 3.069 |
+| Rutina liviana: herramientas + solo el hook de seguridad (`--settings seguranca.json`) | 16.328 |
+| Rutina liviana: herramientas + solo el hook de seguridad, sin skills | 13.054 |
+| Carpeta con CLAUDE.md y memoria grandes, sin herramientas | 45.377 |
+
+Partes: **reglas (CLAUDE.md y memoria) ~20 mil**, **lista de skills ~12,6 mil**, **hooks y plugins ~10 mil**, resto ~5 mil. Sin herramientas la lista de skills ni siquiera entra; por eso `--disable-slash-commands` no cambiaba nada en las pruebas sin herramientas.
+
+### Lo que señala `/usage`
+
+`claude -p "/usage"` se ejecuta fuera de la pantalla interactiva (línea base en `medicoes/usage-2026-12-03.txt`). Máquina entera, 7 días hasta el 03/12/2026, 2.030 sesiones; las franjas se superponen:
+
+| Franja del uso | Lo que dice | Lo que propone el estudio |
+|---|---|---|
+| 69% | muchas sesiones al mismo tiempo (hasta 60) | lote y ramas |
+| 60% | sesiones que no se limpian al cambiar de tema | `/clear` al cambiar de tema |
+| 41% | CLAUDE.md global con 9 mil tokens por pedido | CLAUDE.md liviano, en árbol |
+| 11% | subagentes `general-purpose` | revisar el modelo de ellos |
+| 5% | una skill de guía (13% en las últimas 24 h) | partes en un modelo más barato |
+
+## Kits (en construcción)
+
+Los kits miden y proponen; nada cambia sin el sí del dueño y sin medir antes y después.
+
+1. **Auditoría semanal:** `/usage` de las cuentas + carga de una sesión nueva + lo que creció (reglas, skills globales, rutinas nuevas). Solo lee y reporta.
+2. **Configuración de Claude y de Codex:** mide reglas y skills, separa las skills en global, proyecto y reserva, propone el CLAUDE.md/AGENTS.md en árbol. **Seguridad primero: las reglas de seguridad y los bloqueos duros quedan en el CLAUDE.md y en el AGENTS.md, y los hooks de seguridad nunca se quitan.** Una prueba con cada bloqueo pasa antes y después, si no, no se cambia.
+3. **Optimizador de sistemas:** encuentra dónde un sistema abre sesiones (`claude -p`, `codex exec`, subagentes), mide y clasifica en lote, ramas o desde cero; propone el cambio con una llave de encendido y apagado.
+
+Explicación completa, en 9 secciones: [FLUXO-E-PROPOSTA.md](FLUXO-E-PROPOSTA.md).
+
 ## Instalación técnica
 
 **Requisitos previos:** Linux o macOS, Python 3.10+, Claude Code (`claude`) con sesión iniciada en la suscripción. Las pruebas llaman a `claude -p` con `--tools ""` y quitan `ANTHROPIC_API_KEY` del entorno.
@@ -63,6 +102,7 @@ Equivalente = tokens ponderados por el precio relativo: entrada 1; escribir en e
 | `kit/testar.py` | Ejecuta los escenarios A–G con llamadas reales y guarda `medicoes/testes.json`. Cada escenario empieza con el caché frío (marca única en `--append-system-prompt`). `--textos arquivo.txt` (un texto por línea) y `--pedido "… {t}"` cambian la tarea por la tuya. Los escenarios H–K del estudio (retomar, sin skills, instrucciones cortas, base + bifurcaciones) se ejecutaron en scripts de verificación y están guardados en el mismo `testes.json`. |
 | `kit/repetir.py` | Repite hoy × lote × base+bifurcaciones con textos nuevos y acumula en `medicoes/repeticoes.json`. Verifica que el lote haya vuelto con 5 líneas. |
 | `medicoes/` | Números en bruto: `testes.json` (cada llamada), `repeticoes.json`, `resumo-7d.json` (base de la semana por tipo de rutina), `projecao.json`. |
+| `kit/medir-entrada.py` | Mide cuántos tokens carga una sesión nueva en 6 variantes (con y sin CLAUDE.md, memoria, hooks y plugins) y graba `medicoes/entrada-config.json`. |
 | `kit/gerar-imagens.sh` | Genera portada, banners y fotos de la guía con Codex (`image_gen`). |
 
 **Comandos**
@@ -72,6 +112,8 @@ python3 kit/medir.py --dias 7 --top 15              # adónde va el límite
 python3 kit/medir.py --sessao <arquivo.jsonl>        # una sola sesión
 python3 kit/testar.py --textos meus.txt --pedido "Traduce al inglés, responde solo la traducción: {t}"
 python3 kit/repetir.py --rodadas 2
+python3 kit/medir-entrada.py medicoes/entrada-config.json   # carga fija de una sesión nueva
+claude -p "/usage"                                        # límite de la suscripción, sin pantalla interactiva
 ```
 
 `testar.py` hace ~45 llamadas cortas; `repetir.py`, 12 por ronda. Gastan límite de la suscripción (precio de lista: US$ 4.66 registrados en `medicoes/`; ~US$ 7 con las rondas de verificación).
@@ -97,11 +139,12 @@ La base permanece en el caché hasta 1 h. El `total_cost_usd` de una rama incluy
 | 2 | Medir por sistema y tipo | `python3 kit/medir.py --dias 7` | ⚙️ script |
 | 3 | Probar las formas de abrir | `python3 kit/testar.py` | ⚙️ script (🤖 `claude -p`) |
 | 4 | Repetir las que importan | `python3 kit/repetir.py --rodadas 2` | ⚙️ script (🤖 `claude -p`) |
+| 4b | Medir la carga fija | `python3 kit/medir-entrada.py medicoes/entrada-config.json` | ⚙️ script (🤖 `claude -p`) |
 | 5 | Proyectar el recorte | `medicoes/projecao.json` | 🧠 sesión con Nei |
 | 6 | Aplicar en una rutina | lote en `inema-traduz`; base + ramas en explicavideo/rtex | 🧠 sesión con Nei |
 | 7 | Medir la semana siguiente y publicar antes × después | `python3 kit/medir.py --dias 7` + guía | 🧠 sesión con Nei |
 
-Hoy el estudio está en el paso 5. Los pasos 6 y 7 esperan el sí de Nei.
+Hoy el estudio está en el paso 5, con la carga fija medida (4b) y los kits en construcción. Los pasos 6 y 7 esperan el sí de Nei.
 
 ## Tres visiones
 
@@ -116,3 +159,4 @@ Hoy el estudio está en el paso 5. Los pasos 6 y 7 esperan el sí de Nei.
 ## Lessons
 
 - Lo que decide la escritura en el caché en una sesión nueva es que el texto de la tarea sea nuevo, no la carpeta, el orden ni el intervalo entre llamadas.
+- La prueba de skills tiene que correr con las herramientas encendidas: sin la herramienta Skill la lista no entra y la prueba muestra una ganancia cero falsa.

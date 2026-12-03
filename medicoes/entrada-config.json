@@ -54,5 +54,13 @@
  {
   "variante": "pasta vazia, ferramentas normais, --disable-slash-commands",
   "total_entrada": 34880
+ },
+ {
+  "variante": "enxuta com hook de segurança, ferramentas normais",
+  "total_entrada": 16328
+ },
+ {
+  "variante": "enxuta com hook de segurança, ferramentas normais, sem skills",
+  "total_entrada": 13054
  }
 ]

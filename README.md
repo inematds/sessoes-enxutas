@@ -51,6 +51,45 @@ Equivalente = tokens ponderados pelo preço relativo: entrada 1; gravar no cache
 
 ---
 
+## O que toda sessão carrega antes de começar (medido em 03/12/2026)
+
+Sessão nova, pedido "Responda só: ok", Sonnet 5.5, conta da assinatura (`kit/medir-entrada.py`, `medicoes/entrada-config.json`):
+
+| Sessão nova | Tokens na entrada |
+|---|---|
+| Com ferramentas e skills (como no terminal) | 47.482 |
+| Sem a lista de skills (`--disable-slash-commands`) | 34.880 |
+| Sem ferramentas (`--tools ""`) | 33.309 |
+| Sem ferramentas e sem CLAUDE.md (`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`) | 12.959 |
+| Sem ferramentas e sem a configuração pessoal: CLAUDE.md global, hooks e plugins (`--setting-sources project,local`) | 3.069 |
+| Rotina enxuta: ferramentas + só o hook de segurança (`--settings seguranca.json`) | 16.328 |
+| Rotina enxuta: ferramentas + só o hook de segurança, sem skills | 13.054 |
+| Pasta com CLAUDE.md e memória grandes, sem ferramentas | 45.377 |
+
+Partes: **regras (CLAUDE.md e memória) ~20 mil**, **lista de skills ~12,6 mil**, **hooks e plugins ~10 mil**, resto ~5 mil. Sem ferramentas a lista de skills nem entra; por isso `--disable-slash-commands` não mudava nada nos testes sem ferramentas.
+
+### O que o `/usage` aponta
+
+`claude -p "/usage"` roda fora da tela interativa (linha de base em `medicoes/usage-2026-12-03.txt`). Máquina inteira, 7 dias até 03/12/2026, 2.030 sessões; as fatias se sobrepõem:
+
+| Fatia do uso | O que ele diz | O que o estudo propõe |
+|---|---|---|
+| 69% | muitas sessões ao mesmo tempo (até 60) | lote e galhos |
+| 60% | sessões que não limpam ao trocar de assunto | `/clear` ao trocar de assunto |
+| 41% | CLAUDE.md global com 9 mil tokens por pedido | CLAUDE.md enxuto, em árvore |
+| 11% | subagentes `general-purpose` | conferir o modelo deles |
+| 5% | uma skill de guia (13% nas últimas 24 h) | partes num modelo mais barato |
+
+## Kits (em construção)
+
+Os kits medem e propõem; nada muda sem o sim do dono e sem medir antes e depois.
+
+1. **Auditoria semanal:** `/usage` das contas + carga de uma sessão nova + o que cresceu (regras, skills globais, rotinas novas). Só lê e relata.
+2. **Configuração do Claude e do Codex:** mede regras e skills, separa skills em global, projeto e reserva, propõe o CLAUDE.md/AGENTS.md em árvore. **Segurança primeiro: as regras de segurança e as travas duras ficam no CLAUDE.md e no AGENTS.md, e os hooks de segurança nunca saem.** Um teste com cada trava passa antes e depois, senão não troca.
+3. **Otimizador de sistemas:** acha onde um sistema abre sessões (`claude -p`, `codex exec`, subagentes), mede e classifica em lote, galhos ou do zero; propõe a mudança com chave de liga e desliga.
+
+Explicação completa, em 9 seções: [FLUXO-E-PROPOSTA.md](FLUXO-E-PROPOSTA.md).
+
 ## Instalação técnica
 
 **Pré-requisitos:** Linux ou macOS, Python 3.10+, Claude Code (`claude`) logado na assinatura. Os testes chamam o `claude -p` com `--tools ""` e tiram `ANTHROPIC_API_KEY` do ambiente.
@@ -63,6 +102,7 @@ Equivalente = tokens ponderados pelo preço relativo: entrada 1; gravar no cache
 | `kit/testar.py` | Roda os cenários A–G com chamadas reais e grava `medicoes/testes.json`. Cada cenário começa com o cache frio (marca única em `--append-system-prompt`). `--textos arquivo.txt` (um texto por linha) e `--pedido "… {t}"` trocam a tarefa pela sua. Os cenários H–K do estudo (retomar, sem skills, instruções curtas, base + bifurcações) rodaram em scripts de conferência e estão gravados no mesmo `testes.json`. |
 | `kit/repetir.py` | Repete hoje × lote × base+bifurcações com textos novos e acumula em `medicoes/repeticoes.json`. Confere se o lote voltou com 5 linhas. |
 | `medicoes/` | Números brutos: `testes.json` (cada chamada), `repeticoes.json`, `resumo-7d.json` (base da semana por tipo de rotina), `projecao.json`. |
+| `kit/medir-entrada.py` | Mede quantos tokens uma sessão nova carrega em 6 variantes (com e sem CLAUDE.md, memória, hooks e plugins) e grava `medicoes/entrada-config.json`. |
 | `kit/gerar-imagens.sh` | Gera capa, banners e fotos do guia pelo Codex (`image_gen`). |
 
 **Comandos**
@@ -72,6 +112,8 @@ python3 kit/medir.py --dias 7 --top 15              # onde o limite vai
 python3 kit/medir.py --sessao <arquivo.jsonl>        # uma sessão só
 python3 kit/testar.py --textos meus.txt --pedido "Traduza para o inglês, responda só a tradução: {t}"
 python3 kit/repetir.py --rodadas 2
+python3 kit/medir-entrada.py medicoes/entrada-config.json   # carga fixa de uma sessão nova
+claude -p "/usage"                                        # limite da assinatura, sem tela interativa
 ```
 
 `testar.py` faz ~45 chamadas curtas; `repetir.py`, 12 por rodada. Gastam limite da assinatura (preço de tabela: US$ 4,66 registrados em `medicoes/`; ~US$ 7 com as rodadas de conferência).
@@ -97,11 +139,12 @@ A base fica no cache por até 1 h. O `total_cost_usd` de um galho inclui o da ba
 | 2 | Medir por sistema e tipo | `python3 kit/medir.py --dias 7` | ⚙️ script |
 | 3 | Testar os jeitos de abrir | `python3 kit/testar.py` | ⚙️ script (🤖 `claude -p`) |
 | 4 | Repetir os que importam | `python3 kit/repetir.py --rodadas 2` | ⚙️ script (🤖 `claude -p`) |
+| 4b | Medir a carga fixa | `python3 kit/medir-entrada.py medicoes/entrada-config.json` | ⚙️ script (🤖 `claude -p`) |
 | 5 | Projetar o corte | `medicoes/projecao.json` | 🧠 sessão com o Nei |
 | 6 | Aplicar numa rotina | lote no `inema-traduz`; base + galhos no explicavideo/rtex | 🧠 sessão com o Nei |
 | 7 | Medir a semana seguinte e publicar antes × depois | `python3 kit/medir.py --dias 7` + guia | 🧠 sessão com o Nei |
 
-Hoje o estudo está no passo 5. Os passos 6 e 7 esperam o sim do Nei.
+Hoje o estudo está no passo 5, com a carga fixa medida (4b) e os kits em construção. Os passos 6 e 7 esperam o sim do Nei.
 
 ## Três visões
 
@@ -116,3 +159,4 @@ Hoje o estudo está no passo 5. Os passos 6 e 7 esperam o sim do Nei.
 ## Lessons
 
 - O que decide a gravação no cache numa sessão nova é o texto da tarefa ser novo, não a pasta, a ordem ou o intervalo entre chamadas.
+- Teste de skills tem de rodar com as ferramentas ligadas: sem a ferramenta Skill a lista não entra e o teste mostra ganho zero falso.
