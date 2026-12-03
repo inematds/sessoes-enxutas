@@ -107,3 +107,50 @@ O que já se testou e **não** muda o gasto: mudar a pasta, enfileirar, espaçar
 prompt do sistema. A versão enxuta `--bare` dá economia mas exige API key, então fica fora (regra: só assinatura).
 
 Em aberto: classificar o terço de "outros"; hábito no terminal (`/clear` ao trocar de assunto, handoff antes de pausa).
+
+## 8. A carga fixa: CLAUDE.md, hooks e plugins (medido em 03/12/2026)
+
+Os testes anteriores já rodavam **sem ferramentas** (`--tools ""`), e tirar as skills (`--disable-slash-commands`)
+não mudou nada. Faltava medir o texto que entra em toda sessão. Medido com `kit/medir-entrada.py`
+(conta inematds, Sonnet 5.5, pedido "Responda só: ok", 1 sessão por variante; `medicoes/entrada-config.json`):
+
+| Variante | Entrada da sessão (tokens) |
+|---|---|
+| Pasta vazia, como hoje | 33.309 |
+| Sem CLAUDE.md (`CLAUDE_CODE_DISABLE_CLAUDE_MDS=1`) | 12.959 |
+| Sem a configuração do usuário (`--setting-sources project,local`: sem CLAUDE.md global, hooks e plugins) | 3.069 |
+| Sem CLAUDE.md, memória e configuração do usuário | 2.276 |
+| Pasta wifi, como hoje | 45.377 |
+| Pasta wifi, sem CLAUDE.md, memória e configuração do usuário | 3.674 |
+
+Leitura: **~20 mil tokens são CLAUDE.md** e **~10 mil são hooks e plugins** (context-mode, superpowers, claude-mem,
+avisos...). Uma rotina que não precisa disso abriria com **~3 mil em vez de ~33–45 mil (10–15× menos)**.
+Juntando com galhos e lote: menos sessões e cada uma mais leve.
+
+Cuidados antes de aplicar:
+- Os hooks de segurança (ex.: `modelo-local-sem-aprovacao`, gancho de lições) moram na configuração do usuário.
+  Uma rotina enxuta tem de levar **só esses** de volta (`--settings` com os hooks de segurança).
+- A rotina perde as regras globais. Cada rotina precisa das suas regras no próprio pedido (os críticos já trazem).
+  Medir que as notas e saídas não pioram antes de ligar.
+- 1 medição por variante; o tamanho da entrada é estável, mas repetir antes de usar o número no guia.
+
+## 9. CLAUDE.md em árvore (proposta)
+
+Hoje o CLAUDE.md global tem 38 KB e vai inteiro para toda sessão, inclusive o terminal. Proposta: o CLAUDE.md vira um
+**índice curto** (só as regras que valem sempre, como "só assinatura", autor dos commits, não mexer no Vercel) e
+cada assunto vai para um arquivo próprio que o agente lê **quando precisa**, como já fazem os runbooks:
+
+```
+CLAUDE.md (índice, ~3–5 KB)
+├── regras/apis-e-autorizacoes.md   (API, Telegram, HeyGen, Magnific, Kling...)
+├── regras/publicacao.md            (git, Vercel, yt-pubx, fila ES, autor dos commits)
+├── regras/video.md                 (explicavideo, tradução de vídeo, inemavox)
+├── regras/cursos-e-guias.md        (formato-curso, guia, 3 visões, revisor)
+├── regras/execucao-longa.md        (longrun, handoff, contexto)
+└── runbooks/...                    (já existem)
+```
+
+Cada linha do índice diz **quando** ler o arquivo ("antes de publicar vídeo, leia regras/publicacao.md").
+Cuidado: `@arquivo` dentro do CLAUDE.md **carrega na hora** (não economiza); a árvore tem de ser por caminho que o
+agente lê sob demanda. O risco é o agente não ler a regra quando devia; por isso o que é trava dura continua no
+índice ou num hook. Medir: tamanho da entrada antes × depois e se as regras continuam sendo seguidas.

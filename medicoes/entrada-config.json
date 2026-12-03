@@ -1,0 +1,50 @@
+[
+ {
+  "variante": "pasta vazia, como hoje",
+  "grava": 33307,
+  "le": 0,
+  "entrada": 2,
+  "total_entrada": 33309,
+  "resposta": "ok"
+ },
+ {
+  "variante": "sem CLAUDE.md",
+  "grava": 12957,
+  "le": 0,
+  "entrada": 2,
+  "total_entrada": 12959,
+  "resposta": "ok"
+ },
+ {
+  "variante": "sem hooks/plugins do usuário",
+  "grava": 2418,
+  "le": 649,
+  "entrada": 2,
+  "total_entrada": 3069,
+  "resposta": "ok"
+ },
+ {
+  "variante": "sem CLAUDE.md e sem hooks",
+  "grava": 1625,
+  "le": 649,
+  "entrada": 2,
+  "total_entrada": 2276,
+  "resposta": "ok"
+ },
+ {
+  "variante": "pasta wifi, como hoje",
+  "grava": 37950,
+  "le": 7425,
+  "entrada": 2,
+  "total_entrada": 45377,
+  "resposta": "ok"
+ },
+ {
+  "variante": "pasta wifi, sem CLAUDE.md/memória/hooks",
+  "grava": 2037,
+  "le": 1635,
+  "entrada": 2,
+  "total_entrada": 3674,
+  "resposta": "ok"
+ }
+]
