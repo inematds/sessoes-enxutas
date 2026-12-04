@@ -384,7 +384,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Sections">
-    <a href="#jeitos">Approaches tested</a><a href="#importantes">Key questions</a><a href="#comecar">Proposal</a><a href="#prova">Measured</a>
+    <a href="#jeitos">Approaches tested</a><a href="#importantes">Key questions</a><a href="#carga">Where it goes</a><a href="#comecar">Proposal</a><a href="#kits">Kits</a><a href="#prova">Measured</a>
   </nav>
   <span class="lang" aria-label="Language">
     <a href="../">PT</a>
@@ -400,7 +400,7 @@
       <span class="marcao"><span class="vigia">Lean Sessions</span> <span class="esp">the cost of opening a session in Claude Code</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Your routine opens sessions.</span> <span class="l">Each one pays the entry fee.</span> <span class="l"><em>Batching cuts up to 5 times.</em></span></span>
     </h1>
-    <p class="lead">Claude's limit runs out early, and a big share of it comes from automated routines: each task opens a new session that loads about 30 thousand tokens (the chunks of text the limit is counted in) before it starts. In INEMA's systems, routines are 60% of the spend. Batching or forking the tasks cut the cost of each batch by up to 5 times; over the week, the estimated cut is 13% of the total.</p>
+    <p class="lead">Claude's limit runs out early, and a big share of it comes from automated routines: each task opens a new session that loads tens of thousands of tokens (the pieces of text by which the limit is counted) before starting. In INEMA's systems, routines are 60% of the spend. Batching or forking the tasks cut the cost of each batch by up to 5 times; over the week, the estimated cut is 13% of the total.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="Lean Sessions: the limit goes further when the routine opens fewer sessions" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -515,7 +515,7 @@
       <p class="num">Approach 1 · today's</p>
       <h3>One session per task</h3>
       <p class="bom">This is how INEMA's routines work today: translation, video judges, simulated readers (personas that rate the video).</p>
-      <p>Each new session loads about 30 thousand tokens before reading the task: Claude Code's instructions, your rules (the CLAUDE.md file), and the rest of the context. Around 9 thousand come ready from the fast memory (the cache). The other 21 thousand are written again, on every task, and writing costs 20 times what reading from the fast memory costs.</p>
+      <p>In this test (without tools), each new session loads about 30 thousand tokens before reading the task; with tools and skills, as in the terminal, it is about 47 thousand: Claude Code's instructions, your rules (the CLAUDE.md file), and the rest of the context. Around 9 thousand come ready from the fast memory (the cache). The other 21 thousand are written again, on every task, and writing costs 20 times what reading from the fast memory costs.</p>
       <p class="analogia"><b>In everyday terms:</b> calling a taxi for each grocery bag. The ride is short, but the base fare is charged five times.</p>
       <ul class="chips"><li>~21 thousand tokens written per session</li><li>answer: ~20 tokens</li><li>3 rounds: US$ 0.42 to 0.46</li></ul>
       </div>
@@ -739,6 +739,85 @@
   </div>
 </div></section>
 
+<!-- ========== CARGA FIXA ========== -->
+<section id="carga"><div class="wrap">
+  <p class="kicker">Measured again</p>
+  <h2>Where the limit goes, and what every session loads before it starts</h2>
+  <p class="sub">Numbers from the INEMA systems' logs (7 days up to 12/03/2026) and from test sessions with a one-line request (Sonnet 5.5, 12/03/2026).</p>
+    <div class="barras" data-barras>
+    <p class="tit">Where the week went (% of total spend, 7 days up to 12/03/2026)</p>
+    <div class="barra"><span>Routines: long tasks</span><span class="trilho"><i style="--w:100%"></i></span><b>31%</b></div>
+    <div class="barra"><span>Routines: simulated readers</span><span class="trilho"><i style="--w:35%"></i></span><b>11%</b></div>
+    <div class="barra"><span>Routines: video judge</span><span class="trilho"><i style="--w:32%"></i></span><b>10%</b></div>
+    <div class="barra"><span>Routines: translation</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <div class="barra"><span>Routines: video briefs</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <div class="barra cinza"><span>Terminal: rereading the conversation</span><span class="trilho"><i style="--w:90%"></i></span><b>28%</b></div>
+    <div class="barra cinza"><span>Terminal: rewriting after a pause</span><span class="trilho"><i style="--w:26%"></i></span><b>8%</b></div>
+    <div class="barra cinza"><span>Terminal: replies</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <p class="nota">Long tasks: assembling a video, publishing, generating a course. Video briefs: the step that writes a video's brief before the avatar. Rereading the conversation: with every message, Claude reads the whole conversation again. Rewriting after a pause: a conversation idle for more than 1 hour is written again in full. Automatic routines (yellow bars): 4,210 sessions, 60% of spend. Terminal conversations (gray bars): 216 sessions, 40%. Just opening a session is 95% of the readers' spend, 88% of the judge's, 75% of translation's and 29% of long tasks'.</p>
+  </div>
+  <table class="tabela" style="margin-top:18px">
+    <thead><tr><th>Routine</th><th>Sessions in the week</th><th>Share of spend that is just opening</th><th>Suited for</th></tr></thead>
+    <tbody>
+      <tr><th>Simulated readers</th><td>1,292</td><td>95%</td><td>branches</td></tr>
+      <tr><th>Video judge</th><td>1,116</td><td>88%</td><td>branches</td></tr>
+      <tr><th>Translation</th><td>1,112</td><td>75%</td><td>batch</td></tr>
+      <tr><th>Long tasks (not yet named)</th><td>648</td><td>29%</td><td>to be classified</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:26px">A video, from the inside</h3>
+  <table class="tabela">
+    <thead><tr><th>Step</th><th>New sessions</th><th>If it fails or is rejected</th></tr></thead>
+    <tbody>
+      <tr><th>Title and opening judge</th><td>3 votes = 3</td><td>rewrites and votes again: up to 3 rounds, 9 sessions</td></tr>
+      <tr><th>Video judge, with images</th><td>3 votes = 3</td><td>new round, 3 more sessions</td></tr>
+      <tr><th>Simulated readers (hook and visuals)</th><td>1 per reading</td><td>more sessions</td></tr>
+      <tr><th>Model failed or hung</th><td>—</td><td>the vote runs again on another model, from scratch</td></tr>
+      <tr><th>Waiting for the avatar</th><td>1</td><td>a new session resumes from a note with what is left</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Today all of them start from scratch. With branches, the round pays for the base once and each vote pays only for its own question.</p>
+  <h3 style="margin-top:26px">What goes into every session</h3>
+  <p class="sub">Every new session reads the rules (the CLAUDE.md file), the list of skills (ready-made recipes Claude can use) and whatever hooks and plugins add (small programs that run at the start of the session or before each action), even to answer "ok".</p>
+  <table class="tabela">
+    <thead><tr><th>New session, one-line request</th><th>Input tokens</th></tr></thead>
+    <tbody>
+      <tr><th>As it is today, with tools and skills</th><td>47,482</td></tr>
+      <tr><th>Without the skills list</th><td>34,880</td></tr>
+      <tr><th>Without tools</th><td>33,309</td></tr>
+      <tr><th>Without tools and without CLAUDE.md</th><td>12,959</td></tr>
+      <tr><th>Without tools and without the personal configuration (global CLAUDE.md, hooks and plugins)</th><td>3,069</td></tr>
+      <tr><th>Lean routine: with tools and only the safety hook</th><td>16,328</td></tr>
+      <tr><th>Lean routine: with tools, only the safety hook and no skills</th><td>13,054</td></tr>
+      <tr><th>In a central folder with its own CLAUDE.md and large memory, without tools</th><td>45,377</td></tr>
+    </tbody>
+  </table>
+  <div class="barras" data-barras style="margin-top:18px">
+    <p class="tit">What the opening is made of (thousand tokens, new session with tools and skills)</p>
+    <div class="barra"><span>Rules (CLAUDE.md)</span><span class="trilho"><i style="--w:100%"></i></span><b>~20</b></div>
+    <div class="barra"><span>Skills list</span><span class="trilho"><i style="--w:63%"></i></span><b>~12.6</b></div>
+    <div class="barra"><span>Hooks and plugins</span><span class="trilho"><i style="--w:50%"></i></span><b>~10</b></div>
+    <div class="barra cinza"><span>The rest (system and tools)</span><span class="trilho"><i style="--w:25%"></i></span><b>~5</b></div>
+    <p class="nota">Total measured: 47,482 tokens to answer "ok". The rules come from the difference between "without tools" (33,309) and "without CLAUDE.md" (12,959); hooks and plugins, from the difference between 12,959 and 3,069; the skills, from the difference between 47,482 and 34,880.</p>
+  </div>
+  <div class="numeros">
+    <div class="numero"><b>~20 thousand</b><span>tokens go away when the rules (CLAUDE.md) are turned off. The global file alone has about 9 to 10 thousand, the number /usage shows; the rest of that difference has not been identified yet.</span></div>
+    <div class="numero"><b>~12.6 thousand</b><span>tokens are the skills list: every global skill enters with its name and description, even if unused.</span></div>
+    <div class="numero"><b>~10 thousand</b><span>tokens are what hooks and plugins add at the start of the session.</span></div>
+  </div>
+  <h3 style="margin-top:26px">What can be done about it</h3>
+  <ol class="tres">
+    <li><p><b>Routines with a lean configuration.</b> An automatic judge or translator doesn't need the rules about courses, videos and social networks. It opens with just its own request and the safety hook. Measured: from 47 thousand to about 13 to 16 thousand tokens when the routine uses tools, and about 3 thousand when it doesn't. We also tested that, in this configuration, the safety hook still blocks a forbidden command (record in the measurements folder).</p></li>
+    <li><p><b>Skills in the right place.</b> Global only what is used in any project. A project's skill goes in its folder; the rare one goes to a reserve that doesn't load.</p></li>
+    <li><p><b>CLAUDE.md as a tree.</b> The file becomes a short index and each subject gets its own file, read only when the task calls for it. <b>The safety rules and hard locks (the rules that can never be broken, such as not using an API without authorization) don't leave the index</b>: they stay in CLAUDE.md and AGENTS.md (the Codex equivalent), and those that are already hooks remain hooks. The swap only happens if a test with each lock passes before and after.</p></li>
+    <li><p><b>Terminal habits.</b> A new project starts in its own folder, not in a central folder with many rules and memory. When changing subject, a clean conversation. Before a long pause, a summary of what was done and what is left, and the return starts from it in a new conversation.</p></li>
+  </ol>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Risks</h3><p class="mut">A rule outside the index may not be read when it should be. That's why safety comes first: a hard lock stays in the index or becomes a hook, and nothing changes without the lock test.</p></div>
+    <div class="bloco"><h3>What doesn't help</h3><p class="mut">Turning off only the skills in a session without tools changes nothing, because without tools the list doesn't even load. Claude Code's minimal mode (which opens without any of this) saves tokens, but requires an API key, and here everything runs on the subscription.</p></div>
+  </div>
+</div></section>
+
 <!-- ========== PROPOSTA / NA PRÁTICA ========== -->
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">In practice</p>
@@ -761,10 +840,30 @@
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>Just want to understand, without running anything?</h3><p class="mut">The diagrams and the table above are the whole study. The raw numbers for each call are in the repository's measurements folder.</p></div>
-    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: it's three small Python programs. They're in the repository <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
+    <div class="bloco"><h3>Where do I download it?</h3><p class="mut">There's no installer: it's four small Python programs. They're in the repository <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
     <div class="bloco"><h3>Is it technical?</h3><p class="mut">How to measure, how to repeat each test, and what each number means are in the <a href="https://github.com/inematds/sessoes-enxutas#readme" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
+
+<!-- ========== KITS ========== -->
+<section id="kits"><div class="wrap">
+  <p class="kicker">Kits</p>
+  <h2>Three kits under construction, with safety first</h2>
+  <p class="sub"><b>Under construction:</b> none of the three is in the repository yet; this section will be updated with each one's link when it is released. Today you can already use the measuring and testing programs in the repository. The kits measure and propose; you decide. None of them changes a routine, a rule or a skill without your yes and without measuring before and after.</p>
+  <div class="cartoes3">
+    <div class="bloco"><h3>1. Weekly audit</h3><p class="mut">Keeps a snapshot of the accounts' subscription limit, measures how much a new session loads and points out what grew during the week: longer rules, a new global skill, a new routine opening a session for each task. It only reads and reports.</p></div>
+    <div class="bloco"><h3>2. Claude and Codex configuration (OpenAI's programming assistant)</h3><p class="mut">Measures the weight of rules and skills, sorts skills into global, project and reserve, and proposes the rules as a tree. <b>The safety rules and hard locks stay in CLAUDE.md and AGENTS.md</b>, and the safety hooks never leave. Before swapping, a test with each lock must pass.</p></div>
+    <div class="bloco"><h3>3. Systems optimizer</h3><p class="mut">Looks in a system for where it opens AI sessions, measures how much each one spends and says which becomes a batch, which becomes branches and which should keep starting from scratch. The change comes with an on/off switch, and only goes in after measuring in a real case that the result did not get worse.</p></div>
+  </div>
+  <table class="tabela" style="margin-top:18px">
+    <thead><tr><th>Kit (under construction)</th><th>What it covers</th><th>Measured or estimated gain</th></tr></thead>
+    <tbody>
+      <tr><th>Weekly audit</th><td>everything, as a yardstick</td><td>keeps the weight from growing again</td></tr>
+      <tr><th>Configuration</th><td>rules, skills, hooks and plugins</td><td>from 47 thousand to 13 to 16 thousand tokens when opening a routine with tools (about 3 thousand without tools)</td></tr>
+      <tr><th>Systems</th><td>sessions opened per task</td><td>13% of the week in three routines (batch tested on 5 titles, the week's cut is estimated)</td></tr>
+    </tbody>
+  </table>
+</div></section>
 
 <!-- ========== VÍDEOS ========== -->
 <section id="video"><div class="wrap">
@@ -785,19 +884,19 @@
     <div class="numero"><b>5×</b><span>cheaper is each branch of a base session (US$ 0.016) than a typical new session (US$ 0.084).</span></div>
   </div>
   <p class="sub">Each approach ran once with the fast memory empty; today's, the batch, and the base-and-branches one ran two more times, with new texts, and stayed in the same range. In the "all at the same time" round, two calls wrote about 11 thousand more tokens than the others, for no clear reason. The raw numbers for each call are in the repository.</p>
- <h3>What Claude Code's /usage points to</h3>
-  <p class="sub"><code>/usage</code> shows the subscription limit. It also runs without the interactive screen: <code>claude -p "/usage"</code>. Whole machine, 7 days up to 12/03/2026, 2,030 sessions; the slices overlap.</p>
+  <h3>What Claude Code's /usage points out</h3>
+  <p class="sub"><code>/usage</code> shows the subscription limit. It also runs outside the interactive screen, so you can keep a snapshot of it every week. Whole machine, 7 days up to 12/03/2026; the slices overlap. /usage counts 2,030 sessions its own way, and the logs added up to 4,426 sessions with a reply; that difference in counting is still being checked, and the percentages don't depend on it.</p>
   <table class="tabela">
     <thead><tr><th>Slice of usage</th><th>What it says</th><th>What the study proposes</th></tr></thead>
     <tbody>
-      <tr><th>69%</th><td>many sessions at the same time (up to 60 together)</td><td>batches and branches: fewer sessions</td></tr>
-      <tr><th>59%</th><td>sessions that don't clear when switching topics</td><td><code>/clear</code> when switching topics</td></tr>
-      <tr><th>41%</th><td>global CLAUDE.md with 9 thousand tokens on every request</td><td>lean CLAUDE.md, in a tree</td></tr>
+      <tr><th>69%</th><td>many sessions at the same time (up to 60 together)</td><td>batch and branches: fewer sessions</td></tr>
+      <tr><th>60%</th><td>sessions that aren't cleared when changing subject</td><td>start a clean conversation when changing subject</td></tr>
+      <tr><th>41%</th><td>global CLAUDE.md with 9 thousand tokens in every request</td><td>lean CLAUDE.md, as a tree</td></tr>
       <tr><th>11%</th><td>general-purpose subagents</td><td>check the model they use</td></tr>
       <tr><th>5%</th><td>a guide skill (13% in the last 24 h)</td><td>parts of it on a cheaper model</td></tr>
     </tbody>
   </table>
-  <p class="sub">New session, one-line request: it starts with 33 thousand tokens in an empty folder and 45 thousand in a folder with a large CLAUDE.md and memory. Without CLAUDE.md, 13 thousand; without CLAUDE.md, hooks and plugins, 3 thousand (Sonnet 5.5, 12/03/2026).</p>
+  <p class="sub">New session, one-line request: it enters with 33 thousand tokens in an empty folder and 45 thousand in a folder with a large CLAUDE.md and memory. Without CLAUDE.md, 13 thousand; without CLAUDE.md, hooks and plugins, 3 thousand (Sonnet 5.5, 12/03/2026).</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->

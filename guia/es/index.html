@@ -384,7 +384,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Secciones">
-    <a href="#jeitos">Formas probadas</a><a href="#importantes">Cuestiones</a><a href="#comecar">Propuesta</a><a href="#prova">Medido</a>
+    <a href="#jeitos">Formas probadas</a><a href="#importantes">Cuestiones</a><a href="#carga">A dónde va</a><a href="#comecar">Propuesta</a><a href="#kits">Kits</a><a href="#prova">Medido</a>
   </nav>
   <span class="lang" aria-label="Idioma">
     <a href="../">PT</a>
@@ -400,7 +400,7 @@
       <span class="marcao"><span class="vigia">Sesiones ligeras</span> <span class="esp">el costo de abrir una sesión en Claude Code</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Tu rutina abre sesiones.</span> <span class="l">Cada una paga la entrada.</span> <span class="l"><em>Juntar reduce hasta 5 veces.</em></span></span>
     </h1>
-    <p class="lead">El límite de Claude se acaba antes de tiempo, y una parte grande viene de las rutinas automáticas: cada tarea abre una sesión nueva, que carga unos 30 mil tokens (los pedazos de texto con los que se cuenta el límite) antes de empezar. En los sistemas de INEMA, las rutinas son el 60% del gasto. Juntar o bifurcar las tareas redujo hasta 5 veces el costo de cada tanda; en la semana, el recorte estimado es del 13% del total.</p>
+    <p class="lead">El límite de Claude se acaba antes de tiempo, y una parte grande viene de las rutinas automáticas: cada tarea abre una sesión nueva, que carga decenas de miles de tokens (los trozos de texto por los que se cuenta el límite) antes de empezar. En los sistemas de INEMA, las rutinas son el 60% del gasto. Juntar o bifurcar las tareas redujo hasta 5 veces el costo de cada tanda; en la semana, el recorte estimado es del 13% del total.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-es.jpg" alt="Sesiones ligeras: el límite rinde más cuando la rutina abre menos sesiones" width="1400" height="788"></figure>
   <div class="h-bot">
@@ -515,7 +515,7 @@
       <p class="num">Forma 1 · la de hoy</p>
       <h3>Una sesión por tarea</h3>
       <p class="bom">Así lo hacen hoy las rutinas de INEMA: traducción, jueces de video, lectores simulados (personas que califican el video).</p>
-      <p>Cada sesión nueva carga cerca de 30 mil tokens antes de leer la tarea: las instrucciones de Claude Code, tus reglas (el archivo CLAUDE.md) y el resto del contexto. Unos 9 mil vienen listos de la memoria rápida (el caché). Los otros 21 mil se graban de nuevo, en cada tarea, y grabar cuesta 20 veces lo que cuesta leer de la memoria rápida.</p>
+      <p>En esta prueba (sin herramientas), cada sesión nueva carga cerca de 30 mil tokens antes de leer la tarea; con herramientas y skills, como en el terminal, son unos 47 mil: las instrucciones de Claude Code, tus reglas (el archivo CLAUDE.md) y el resto del contexto. Unos 9 mil vienen listos de la memoria rápida (el caché). Los otros 21 mil se graban de nuevo, en cada tarea, y grabar cuesta 20 veces lo que cuesta leer de la memoria rápida.</p>
       <p class="analogia"><b>Como en el día a día:</b> pedir un taxi para cada bolsa del supermercado. El viaje es corto, pero el banderazo se cobra cinco veces.</p>
       <ul class="chips"><li>~21 mil tokens grabados por sesión</li><li>respuesta: ~20 tokens</li><li>3 rondas: US$ 0,42 a 0,46</li></ul>
       </div>
@@ -739,6 +739,85 @@
   </div>
 </div></section>
 
+<!-- ========== CARGA FIXA ========== -->
+<section id="carga"><div class="wrap">
+  <p class="kicker">Medido de nuevo</p>
+  <h2>A dónde va el límite y qué carga toda sesión antes de empezar</h2>
+  <p class="sub">Números de los registros de los sistemas de INEMA (7 días hasta el 03/12/2026) y de sesiones de prueba con un pedido de una línea (Sonnet 5.5, 03/12/2026).</p>
+    <div class="barras" data-barras>
+    <p class="tit">A dónde fue la semana (% del gasto total, 7 días hasta el 03/12/2026)</p>
+    <div class="barra"><span>Rutinas: tareas largas</span><span class="trilho"><i style="--w:100%"></i></span><b>31%</b></div>
+    <div class="barra"><span>Rutinas: lectores simulados</span><span class="trilho"><i style="--w:35%"></i></span><b>11%</b></div>
+    <div class="barra"><span>Rutinas: juez del video</span><span class="trilho"><i style="--w:32%"></i></span><b>10%</b></div>
+    <div class="barra"><span>Rutinas: traducción</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <div class="barra"><span>Rutinas: fichas de video</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <div class="barra cinza"><span>Terminal: releer la conversación</span><span class="trilho"><i style="--w:90%"></i></span><b>28%</b></div>
+    <div class="barra cinza"><span>Terminal: regrabar tras una pausa</span><span class="trilho"><i style="--w:26%"></i></span><b>8%</b></div>
+    <div class="barra cinza"><span>Terminal: respuestas</span><span class="trilho"><i style="--w:13%"></i></span><b>4%</b></div>
+    <p class="nota">Tareas largas: montar video, publicar, generar curso. Fichas de video: la etapa que escribe la ficha de un video antes del avatar. Releer la conversación: en cada mensaje, Claude lee de nuevo toda la conversación. Regrabar tras una pausa: una conversación detenida más de 1 hora se graba de nuevo entera. Rutinas automáticas (barras amarillas): 4.210 sesiones, 60% del gasto. Conversaciones en el terminal (barras grises): 216 sesiones, 40%. Solo abrir la sesión es el 95% del gasto de los lectores, el 88% del juez, el 75% de la traducción y el 29% de las tareas largas.</p>
+  </div>
+  <table class="tabela" style="margin-top:18px">
+    <thead><tr><th>Rutina</th><th>Sesiones en la semana</th><th>Cuánto del gasto es solo abrir</th><th>Sirve para</th></tr></thead>
+    <tbody>
+      <tr><th>Lectores simulados</th><td>1.292</td><td>95%</td><td>ramas</td></tr>
+      <tr><th>Juez del video</th><td>1.116</td><td>88%</td><td>ramas</td></tr>
+      <tr><th>Traducción</th><td>1.112</td><td>75%</td><td>lote</td></tr>
+      <tr><th>Tareas largas (aún sin nombre)</th><td>648</td><td>29%</td><td>por clasificar</td></tr>
+    </tbody>
+  </table>
+  <h3 style="margin-top:26px">Un video, por dentro</h3>
+  <table class="tabela">
+    <thead><tr><th>Etapa</th><th>Sesiones nuevas</th><th>Si reprueba o falla</th></tr></thead>
+    <tbody>
+      <tr><th>Juez del título y de la apertura</th><td>3 votos = 3</td><td>reescribe y vota de nuevo: hasta 3 rondas, 9 sesiones</td></tr>
+      <tr><th>Juez del video, con imágenes</th><td>3 votos = 3</td><td>nueva ronda, 3 sesiones más</td></tr>
+      <tr><th>Lectores simulados (gancho y visual)</th><td>1 por lectura</td><td>más sesiones</td></tr>
+      <tr><th>El modelo falló o se trabó</th><td>—</td><td>el voto se ejecuta de nuevo en otro modelo, desde cero</td></tr>
+      <tr><th>Espera del avatar</th><td>1</td><td>una sesión nueva retoma con una nota de lo que falta</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Hoy todas empiezan desde cero. Con ramas, la ronda paga la base una vez y cada voto paga solo su pregunta.</p>
+  <h3 style="margin-top:26px">Lo que entra en toda sesión</h3>
+  <p class="sub">Toda sesión nueva lee las reglas (el archivo CLAUDE.md), la lista de skills (recetas listas que Claude puede usar) y lo que los hooks y plugins añaden (pequeños programas que se ejecutan al comienzo de la sesión o antes de cada acción), incluso para responder "ok".</p>
+  <table class="tabela">
+    <thead><tr><th>Sesión nueva, pedido de una línea</th><th>Tokens de entrada</th></tr></thead>
+    <tbody>
+      <tr><th>Como está hoy, con herramientas y skills</th><td>47.482</td></tr>
+      <tr><th>Sin la lista de skills</th><td>34.880</td></tr>
+      <tr><th>Sin herramientas</th><td>33.309</td></tr>
+      <tr><th>Sin herramientas y sin el CLAUDE.md</th><td>12.959</td></tr>
+      <tr><th>Sin herramientas y sin la configuración personal (CLAUDE.md global, hooks y plugins)</th><td>3.069</td></tr>
+      <tr><th>Rutina ligera: con herramientas y solo el hook de seguridad</th><td>16.328</td></tr>
+      <tr><th>Rutina ligera: con herramientas, solo el hook de seguridad y sin skills</th><td>13.054</td></tr>
+      <tr><th>En una carpeta central con CLAUDE.md propio y memoria grande, sin herramientas</th><td>45.377</td></tr>
+    </tbody>
+  </table>
+  <div class="barras" data-barras style="margin-top:18px">
+    <p class="tit">De qué está hecha la apertura (miles de tokens, sesión nueva con herramientas y skills)</p>
+    <div class="barra"><span>Reglas (CLAUDE.md)</span><span class="trilho"><i style="--w:100%"></i></span><b>~20</b></div>
+    <div class="barra"><span>Lista de skills</span><span class="trilho"><i style="--w:63%"></i></span><b>~12,6</b></div>
+    <div class="barra"><span>Hooks y plugins</span><span class="trilho"><i style="--w:50%"></i></span><b>~10</b></div>
+    <div class="barra cinza"><span>El resto (sistema y herramientas)</span><span class="trilho"><i style="--w:25%"></i></span><b>~5</b></div>
+    <p class="nota">Total medido: 47.482 tokens para responder "ok". Las reglas salen de la diferencia entre "sin herramientas" (33.309) y "sin el CLAUDE.md" (12.959); hooks y plugins, de la diferencia entre 12.959 y 3.069; las skills, de la diferencia entre 47.482 y 34.880.</p>
+  </div>
+  <div class="numeros">
+    <div class="numero"><b>~20 mil</b><span>tokens salen cuando se desactivan las reglas (CLAUDE.md). El archivo global solo tiene unos 9 a 10 mil, el número que muestra /usage; el resto de esa diferencia aún no se ha identificado.</span></div>
+    <div class="numero"><b>~12,6 mil</b><span>tokens son la lista de skills: cada skill global entra con nombre y descripción, aunque no se use.</span></div>
+    <div class="numero"><b>~10 mil</b><span>tokens es lo que hooks y plugins añaden al comienzo de la sesión.</span></div>
+  </div>
+  <h3 style="margin-top:26px">Qué se puede hacer con esto</h3>
+  <ol class="tres">
+    <li><p><b>Rutinas con configuración ligera.</b> Un juez o un traductor automático no necesita las reglas sobre cursos, videos y redes. Se abre solo con su pedido y con el hook de seguridad. Medido: de 47 mil a unos 13 a 16 mil tokens cuando la rutina usa herramientas, y unos 3 mil cuando no las usa. Probamos también que, en esa configuración, el hook de seguridad sigue bloqueando un comando prohibido (registro en la carpeta de mediciones).</p></li>
+    <li><p><b>Skills en el lugar correcto.</b> Global solo lo que se usa en cualquier proyecto. La skill de un proyecto va a la carpeta de ese proyecto; la rara va a una reserva que no se carga.</p></li>
+    <li><p><b>CLAUDE.md en árbol.</b> El archivo se vuelve un índice corto y cada tema tiene su propio archivo, leído solo cuando la tarea lo pide. <b>Las reglas de seguridad y los bloqueos duros (las reglas que nunca pueden romperse, como no usar API sin autorización) no salen del índice</b>: quedan en el CLAUDE.md y en el AGENTS.md (el equivalente de Codex), y las que ya son hooks siguen siendo hooks. El cambio solo ocurre si una prueba con cada bloqueo pasa antes y después.</p></li>
+    <li><p><b>Hábitos en el terminal.</b> Un proyecto nuevo empieza en su carpeta, no en una carpeta central con muchas reglas y memoria. Al cambiar de tema, conversación limpia. Antes de una pausa larga, un resumen de lo hecho y de lo que falta, y la vuelta empieza por él en una conversación nueva.</p></li>
+  </ol>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Riesgos</h3><p class="mut">Una regla fuera del índice puede no leerse cuando debería. Por eso la seguridad va primero: el bloqueo duro queda en el índice o se vuelve hook, y nada cambia sin la prueba de los bloqueos.</p></div>
+    <div class="bloco"><h3>Lo que no ayuda</h3><p class="mut">Desactivar solo las skills en una sesión sin herramientas no cambia nada, porque sin herramientas la lista ni siquiera entra. El modo mínimo de Claude Code (que abre sin nada de esto) ahorra, pero exige una clave de API, y aquí todo corre por la suscripción.</p></div>
+  </div>
+</div></section>
+
 <!-- ========== PROPOSTA / NA PRÁTICA ========== -->
 <section id="comecar"><div class="wrap"><div class="col">
   <p class="kicker">En la práctica</p>
@@ -761,10 +840,30 @@
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
     <div class="bloco"><h3>¿Solo quieres entender, sin ejecutar nada?</h3><p class="mut">Los diagramas y la tabla de arriba son el estudio completo. Los números brutos de cada llamada están en la carpeta de mediciones del repositorio.</p></div>
-    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador: son tres programas pequeños en Python. Están en el repositorio <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
+    <div class="bloco"><h3>¿Dónde descargar?</h3><p class="mut">No hay instalador: son cuatro programas pequeños en Python. Están en el repositorio <a href="https://github.com/inematds/sessoes-enxutas" target="_blank" rel="noopener">github.com/inematds/sessoes-enxutas</a>.</p></div>
     <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Cómo medir, cómo repetir cada prueba y qué significa cada número están en el <a href="https://github.com/inematds/sessoes-enxutas#readme" target="_blank" rel="noopener">README</a>.</p></div>
   </div>
 </div></div></section>
+
+<!-- ========== KITS ========== -->
+<section id="kits"><div class="wrap">
+  <p class="kicker">Kits</p>
+  <h2>Tres kits en construcción, con la seguridad primero</h2>
+  <p class="sub"><b>En construcción:</b> los tres aún no están en el repositorio; esta sección se actualizará con el enlace de cada uno cuando salga. Hoy ya se pueden usar los programas de medir y probar del repositorio. Los kits miden y proponen; quien decide eres tú. Ninguno cambia una rutina, una regla o una skill sin tu sí y sin medir antes y después.</p>
+  <div class="cartoes3">
+    <div class="bloco"><h3>1. Auditoría semanal</h3><p class="mut">Guarda una foto del límite de la suscripción de las cuentas, mide cuánto carga una sesión nueva y señala qué creció en la semana: reglas más largas, skill global nueva, rutina nueva que abre una sesión para cada tarea. Solo lee y reporta.</p></div>
+    <div class="bloco"><h3>2. Configuración de Claude y de Codex (el asistente de programación de OpenAI)</h3><p class="mut">Mide el peso de las reglas y de las skills, separa las skills entre global, proyecto y reserva y propone las reglas en árbol. <b>Las reglas de seguridad y los bloqueos duros quedan en el CLAUDE.md y en el AGENTS.md</b>, y los hooks de seguridad nunca salen. Antes de cambiar, una prueba con cada bloqueo tiene que pasar.</p></div>
+    <div class="bloco"><h3>3. Optimizador de sistemas</h3><p class="mut">Busca en un sistema dónde abre sesiones de IA, mide cuánto gasta cada una y dice cuál se vuelve lote, cuál se vuelve ramas y cuál debe seguir desde cero. El cambio viene con un interruptor de encendido y apagado, y solo entra después de medir en un caso real que el resultado no empeoró.</p></div>
+  </div>
+  <table class="tabela" style="margin-top:18px">
+    <thead><tr><th>Kit (en construcción)</th><th>Qué abarca</th><th>Ganancia medida o estimada</th></tr></thead>
+    <tbody>
+      <tr><th>Auditoría semanal</th><td>todo, como regla de medida</td><td>evita que el peso vuelva a crecer</td></tr>
+      <tr><th>Configuración</th><td>reglas, skills, hooks y plugins</td><td>de 47 mil a 13 a 16 mil tokens en la apertura de una rutina con herramientas (unos 3 mil sin herramientas)</td></tr>
+      <tr><th>Sistemas</th><td>sesiones abiertas por tarea</td><td>13% de la semana en tres rutinas (lote probado en 5 títulos, recorte de la semana estimado)</td></tr>
+    </tbody>
+  </table>
+</div></section>
 
 <!-- ========== VÍDEOS ========== -->
 <section id="video"><div class="wrap">
@@ -785,15 +884,15 @@
     <div class="numero"><b>5×</b><span>más barata cada rama de una sesión base (US$ 0,016) que una sesión nueva típica (US$ 0,084).</span></div>
   </div>
   <p class="sub">Cada forma se ejecutó una vez con la memoria rápida vacía; la de hoy, el lote y la de base y ramas se ejecutaron dos veces más, con textos nuevos, y quedaron en el mismo rango. En la ronda "todas al mismo tiempo", dos llamadas grabaron unos 11 mil tokens más que las otras, sin motivo claro. Los números brutos de cada llamada están en el repositorio.</p>
- <h3>Lo que señala el /usage de Claude Code</h3>
-  <p class="sub">El <code>/usage</code> muestra el límite de la suscripción. También funciona sin la pantalla interactiva: <code>claude -p "/usage"</code>. Máquina entera, 7 días hasta el 03/12/2026, 2.030 sesiones; las porciones se superponen.</p>
+  <h3>Lo que señala el /usage de Claude Code</h3>
+  <p class="sub">El <code>/usage</code> muestra el límite de la suscripción. También se ejecuta fuera de la pantalla interactiva, así que se puede guardar una foto suya cada semana. Máquina entera, 7 días hasta el 03/12/2026; las porciones se superponen. El /usage cuenta 2.030 sesiones a su manera, y los registros sumaron 4.426 sesiones con respuesta; esa diferencia de conteo aún se está verificando, y los porcentajes no dependen de ella.</p>
   <table class="tabela">
-    <thead><tr><th>Porción del uso</th><th>Qué dice</th><th>Qué propone el estudio</th></tr></thead>
+    <thead><tr><th>Porción del uso</th><th>Lo que dice</th><th>Lo que propone el estudio</th></tr></thead>
     <tbody>
       <tr><th>69%</th><td>muchas sesiones al mismo tiempo (hasta 60 juntas)</td><td>lote y ramas: menos sesiones</td></tr>
-      <tr><th>59%</th><td>sesiones que no se limpian al cambiar de tema</td><td><code>/clear</code> al cambiar de tema</td></tr>
-      <tr><th>41%</th><td>CLAUDE.md global con 9 mil tokens en cada pedido</td><td>CLAUDE.md reducido, en árbol</td></tr>
-      <tr><th>11%</th><td>subagentes de uso general</td><td>revisar el modelo que usan</td></tr>
+      <tr><th>60%</th><td>sesiones que no se limpian al cambiar de tema</td><td>empezar una conversación limpia al cambiar de tema</td></tr>
+      <tr><th>41%</th><td>CLAUDE.md global con 9 mil tokens en cada pedido</td><td>CLAUDE.md ligero, en árbol</td></tr>
+      <tr><th>11%</th><td>subagentes de uso general</td><td>verificar el modelo que usan</td></tr>
       <tr><th>5%</th><td>una skill de guía (13% en las últimas 24 h)</td><td>partes de ella en un modelo más barato</td></tr>
     </tbody>
   </table>
