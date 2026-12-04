@@ -50,7 +50,8 @@ def travas(titulo, conteudo):
     """Trava dura vai inteira para o índice: a seção toda, se o título é de trava; senão, só o item com proibição forte
     na abertura em negrito (o trecho entre ** **, ou a primeira frase)."""
     if SECAO_TRAVA.search(titulo):
-        return [conteudo.strip()]
+        # vira subseção do bloco "Travas duras" (### em vez de ##), senão o bloco parece vazio para o modelo
+        return [re.sub(r"^##(\s)", r"###\1", conteudo.strip(), count=1)]
     out = []
     for b in re.split(r"\n(?=- |\* )", conteudo):
         b = b.strip()
@@ -130,8 +131,10 @@ def main():
            "", "## Seções das regras", "", "| Seção | Bytes | ~Tokens | Travas (ficam no índice) | Arquivo proposto |", "|---|---|---|---|---|"]
     base = (a.base_regras or str(saida.resolve())).rstrip("/")
     indice = ["# Regras (índice)", "",
-              "As travas duras abaixo valem sempre e estão inteiras. Os outros assuntos têm um arquivo próprio: ANTES de",
-              "uma tarefa daquele assunto (ou na dúvida se ele toca a tarefa), leia o arquivo com a ferramenta Read.", "",
+              "As travas duras abaixo valem sempre e estão inteiras. Os outros assuntos estão SÓ resumidos aqui: o texto",
+              "completo (padrões, exceções, nomes de ferramentas, o que fazer se falhar) fica no arquivo de cada um.",
+              "**Antes de responder ou agir sobre um assunto da lista \"Assuntos\", leia o arquivo dele com Read, mesmo que",
+              "você ache que já sabe a resposta.** Na dúvida se o assunto toca a tarefa, leia.", "",
               "## Travas duras (valem sempre)", ""]
     linhas_assunto, todas_travas = [], []
     for titulo, conteudo in partes:

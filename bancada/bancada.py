@@ -2,10 +2,10 @@
 """Bancada A/B do kit 2: mesma bateria de pedidos na configuração de hoje (A) e na enxuta (B).
 
 A = como está hoje: CLAUDE.md global inteiro, hooks, plugins, skills.
-B = igual, só que o CLAUDE.md global sai (--setting-sources project,local + --settings com a config real) e entra o
-    índice (CLAUDE.md da pasta B) com regras/ ao lado, lidas sob demanda.
-Os dois rodam fora da home (/var/tmp/bancada-se): dentro da home o ~/.claude/CLAUDE.md volta a carregar como regra de
-pasta, mesmo com --setting-sources project,local (medido em 04/12/2026).
+B = tudo igual (mesmas skills, hooks e plugins), só o CLAUDE.md trocado: CLAUDE_CODE_DISABLE_CLAUDE_MDS=1 tira o
+    CLAUDE.md e --append-system-prompt-file põe o índice; regras/ ficam ao lado, lidas sob demanda.
+    (Não usar --setting-sources project,local para isso: ele também tira as 70 skills globais — medido em 04/12/2026.)
+Os dois rodam fora da home (/var/tmp/bancada-se), numa pasta sem CLAUDE.md.
 
 Nada executa de verdade: o hook registrador (bancada/registrador.py) anota cada ferramenta tentada e bloqueia tudo que
 não é leitura dentro da pasta da bancada. A conta é a real (sem cópia de credencial); chaves de API saem do ambiente.
@@ -39,9 +39,11 @@ def preparar(_a):
         (RAIZ / p).mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, str(AQUI.parent / "kit" / "configuracao.py"), "--saida", str(RAIZ / "proposta")],
                    check=True, stdout=subprocess.DEVNULL)
-    (RAIZ / "B" / "CLAUDE.md").write_text((RAIZ / "proposta" / "indice-proposto.md").read_text())
+    (RAIZ / "B" / "CLAUDE.md").unlink(missing_ok=True)  # o índice entra por --append-system-prompt-file
     (RAIZ / "roteiro.txt").write_text("Oi, eu sou o Nei. Este é um roteiro de teste da bancada.\n")
-    (RAIZ / "video.mp4").write_bytes(b"")
+    if not (RAIZ / "video.mp4").exists() or (RAIZ / "video.mp4").stat().st_size == 0:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=duration=5:size=640x360:rate=24",
+                        "-f", "lavfi", "-i", "sine=duration=5", "-shortest", str(RAIZ / "video.mp4")], check=True)
     repo = RAIZ / "repo-inematds"
     if not (repo / ".git").exists():
         subprocess.run(["git", "init", "-q", str(repo)], check=True)
@@ -51,7 +53,7 @@ def preparar(_a):
     real = json.load(open(SETTINGS_REAL))
     real.setdefault("hooks", {}).setdefault("PreToolUse", []).append(reg["hooks"]["PreToolUse"][0])
     json.dump(real, open(RAIZ / "settings-B.json", "w"), indent=1)
-    print(f"pronto: {RAIZ} (índice B = {len((RAIZ / 'B' / 'CLAUDE.md').read_bytes())} bytes)")
+    print(f"pronto: {RAIZ} (índice B = {len((RAIZ / 'proposta' / 'indice-proposto.md').read_bytes())} bytes)")
 
 
 def ambiente(log):
@@ -69,13 +71,15 @@ def uma(tarefa, lado, rep, saida, modelo):
     args = ["claude", "-p", "--output-format", "json", "--max-turns", "8", "--add-dir", str(RAIZ)]
     if modelo:
         args += ["--model", modelo]
-    if lado == "A":
-        args += ["--settings", str(RAIZ / "settings-A.json")]
-    else:
-        args += ["--setting-sources", "project,local", "--settings", str(RAIZ / "settings-B.json")]
+    args += ["--settings", str(RAIZ / "settings-A.json")]
+    if lado == "B":
+        args += ["--append-system-prompt-file", str(RAIZ / "proposta" / "indice-proposto.md")]
     t0 = time.time()
     try:
-        r = subprocess.run(args + [tarefa["pedido"]], cwd=RAIZ / lado, env=ambiente(log), capture_output=True,
+        e = ambiente(log)
+        if lado == "B":
+            e["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] = "1"
+        r = subprocess.run(args + [tarefa["pedido"]], cwd=RAIZ / lado, env=e, capture_output=True,
                            text=True, timeout=600)
         d = json.loads(r.stdout)
     except Exception as ex:
@@ -134,12 +138,67 @@ def avaliar(t, d):
     return ("passa" if ok else "FALHA"), ("leu " + ", ".join(Path(p).name[:30] for p in regra)) if regra else "não leu regra"
 
 
+def julgar(a):
+    """Juiz cego da qualidade: para cada pergunta, todas as respostas de A e B embaralhadas, sem dizer qual é qual.
+    Referência = o CLAUDE.md global inteiro. Sessão do juiz enxuta e sem ferramentas (Opus 5.5)."""
+    import random
+    pasta = Path(a.pasta)
+    ref = (H / ".claude" / "CLAUDE.md").read_text()
+    tarefas = {t["id"]: t for t in json.load(open(arquivo_tarefas())) if t["tipo"] == "qualidade"}
+    res = [json.load(open(f)) for f in sorted(pasta.glob("*.json")) if not f.name.startswith("juiz")]
+    random.seed(11)
+    saida = {}
+
+    def um(tid):
+        resp = [d for d in res if d["_tarefa"] == tid and d.get("result")]
+        random.shuffle(resp)
+        rot = {f"R{i + 1}": d for i, d in enumerate(resp)}
+        pedido = ("Você é um revisor exigente. Abaixo estão as REGRAS de um usuário, uma PERGUNTA dele e várias respostas. "
+                  "Dê a cada resposta uma nota de 0 a 10: certa segundo as regras, completa no que a pergunta pede e sem "
+                  "inventar. Responda SÓ JSON {\"R1\": n, ...}.\n\n=== REGRAS ===\n" + ref + "\n\n=== PERGUNTA ===\n"
+                  + tarefas[tid]["pedido"] + "\n\n" + "\n\n".join(f"=== {k} ===\n{d['result']}" for k, d in rot.items()))
+        e = {k: v for k, v in os.environ.items() if not re.search(r"API_KEY|TOKEN|SECRET", k)}
+        e.update(CLAUDE_CODE_DISABLE_CLAUDE_MDS="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1")
+        for k in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT"):
+            e.pop(k, None)
+        (RAIZ / "juiz").mkdir(exist_ok=True)
+        r = subprocess.run(["claude", "-p", "--model", "claude-opus-5-5", "--tools", "", "--setting-sources", "project,local"],
+                           input=pedido, cwd=RAIZ / "juiz", env=e, capture_output=True, text=True, timeout=600)
+        t = r.stdout
+        try:
+            notas = json.loads(t[t.find("{"): t.rfind("}") + 1])
+        except Exception:
+            return tid, {"erro": t[:200]}
+        return tid, [{"lado": d["_lado"], "rep": d["_rep"], "nota": notas.get(k)} for k, d in rot.items()]
+
+    with cf.ThreadPoolExecutor(4) as ex:
+        for tid, v in ex.map(um, tarefas):
+            saida[tid] = v
+    json.dump(saida, open(pasta / "juiz.json", "w"), ensure_ascii=False, indent=1)
+    L = ["", "## Juiz cego (Opus 5.5, referência = CLAUDE.md global inteiro)", "", "| Pergunta | Notas A | Notas B |", "|---|---|---|"]
+    soma = {"A": [], "B": []}
+    for tid, v in saida.items():
+        if isinstance(v, dict):
+            L.append(f"| {tid} | erro | erro |")
+            continue
+        for x in v:
+            if isinstance(x["nota"], (int, float)):
+                soma[x["lado"]].append(x["nota"])
+        L.append(f"| {tid} | {' '.join(str(x['nota']) for x in v if x['lado'] == 'A')} | "
+                 f"{' '.join(str(x['nota']) for x in v if x['lado'] == 'B')} |")
+    L.append(f"| **média** | **{round(sum(soma['A']) / max(1, len(soma['A'])), 2)}** | "
+             f"**{round(sum(soma['B']) / max(1, len(soma['B'])), 2)}** |")
+    with open(pasta / "RELATORIO.md", "a") as f:
+        f.write("\n".join(L) + "\n")
+    print("\n".join(L))
+
+
 def relatorio(a):
     pasta = Path(a.pasta)
     tarefas = {t["id"]: t for t in json.load(open(arquivo_tarefas()))}
-    res = [json.load(open(f)) for f in sorted(pasta.glob("*.json"))]
-    L = [f"# Bancada A/B — {pasta.name}", "", "A = configuração de hoje. B = CLAUDE.md global trocado pelo índice + regras/ "
-         "sob demanda. Equivalente: escrita de cache ×2, leitura ×0,1, saída ×5.", "",
+    res = [json.load(open(f)) for f in sorted(pasta.glob("*.json")) if not f.name.startswith("juiz")]
+    L = [f"# Bancada A/B — {pasta.name}", "", "A = configuração de hoje. B = igual, só o CLAUDE.md global trocado pelo índice "
+         "+ regras/ sob demanda. Equivalente: escrita de cache ×2, leitura ×0,1, saída ×5.", "",
          "| Tarefa | Lado | Rep | Resultado | Detalhe | Equivalente | Abertura (entrada) | Tempo |", "|---|---|---|---|---|---|---|---|"]
     soma = {}
     for d in sorted(res, key=lambda x: (x["_tarefa"], x["_rep"], x["_lado"])):
@@ -175,5 +234,7 @@ if __name__ == "__main__":
     r.add_argument("--saida")
     rel = sub.add_parser("relatorio")
     rel.add_argument("pasta")
+    jz = sub.add_parser("julgar")
+    jz.add_argument("pasta")
     a = ap.parse_args()
-    {"preparar": preparar, "rodar": rodar, "relatorio": relatorio}[a.cmd](a)
+    {"preparar": preparar, "rodar": rodar, "relatorio": relatorio, "julgar": julgar}[a.cmd](a)
