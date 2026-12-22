@@ -50,7 +50,7 @@ def usage(conta):
 def carga(conta):
     with tempfile.TemporaryDirectory() as d:
         try:
-            r = subprocess.run(["claude", "-p", "--model", "claude-sonnet-5-5", "--output-format", "json"],
+            r = subprocess.run(["claude", "-p", "--model", os.environ.get("INEMA_CLAUDE_MENOR", "claude-sonnet-5-6"), "--output-format", "json"],
                                input="Responda só: ok", cwd=d, env=env_conta(conta), capture_output=True, text=True,
                                timeout=180)
             u = json.loads(r.stdout)["usage"]

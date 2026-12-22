@@ -30,7 +30,7 @@ banner es "SESIONES LIGERAS" "LIGERAS" "El límite rinde más cuando la rutina a
 
 foto () { # nome prompt
   ( cd $R && echo "Gere UMA imagem com a ferramenta image_gen e salve em $R/guia/assets/$1.png. Proporção 3:2, sem NENHUM texto, letra ou logo na imagem. Estilo publicidade de impacto: herói nítido, luz de estúdio com contraluz, cor viva, amarelo só como acento, nada de banho âmbar ou sépia. Cena: $2" \
-    | timeout 600 codex exec -m gpt-6-astra --skip-git-repo-check --sandbox workspace-write - >>$LOG 2>&1 ) &
+    | timeout 600 codex exec ${INEMA_CODEX_IMAGEM:+-m "$INEMA_CODEX_IMAGEM"} --skip-git-repo-check --sandbox workspace-write - >>$LOG 2>&1 ) &
 }
 foto quem-criador "criador de conteúdo brasileiro de 40 anos no estúdio caseiro, olhando o celular com aviso de limite atingido, atrás dele um monitor com vários vídeos renderizando sozinhos"
 foto quem-dev "desenvolvedora de 30 anos diante de dois monitores com muitos terminais abertos em grade, organizando-os numa fila, expressão concentrada"

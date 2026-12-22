@@ -20,7 +20,7 @@ VARIANTES = [
 res = []
 for nome, pasta, extra_env, extra_args in VARIANTES:
     env = dict(os.environ, CLAUDE_CONFIG_DIR=os.path.expanduser("~/.claude-inematds"), **extra_env)
-    cmd = ["claude", "-p", "--model", "claude-sonnet-5-5", "--tools", "", "--output-format", "json"] + extra_args
+    cmd = ["claude", "-p", "--model", os.environ.get("INEMA_CLAUDE_MENOR", "claude-sonnet-5-6"), "--tools", "", "--output-format", "json"] + extra_args
     r = subprocess.run(cmd, input=PEDIDO, capture_output=True, text=True, cwd=pasta, env=env, timeout=180)
     try:
         j = json.loads(r.stdout)

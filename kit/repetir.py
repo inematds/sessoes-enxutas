@@ -5,7 +5,7 @@ Uso: python3 repetir.py [--rodadas 2]"""
 import argparse, json, os, subprocess, tempfile, time, uuid, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import testar as T
-C, M = os.environ.get("CLAUDE_CONFIG_DIR", "~/.claude"), os.environ.get("TESTE_MODELO", "claude-sonnet-5-5")
+C, M = os.environ.get("CLAUDE_CONFIG_DIR", "~/.claude"), os.environ.get("TESTE_MODELO") or os.environ.get("INEMA_CLAUDE_MENOR", "claude-sonnet-5-6")
 ENV = {k: v for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "ANTHROPIC_API_KEY")}
 ENV["CLAUDE_CONFIG_DIR"] = os.path.expanduser(C)
 

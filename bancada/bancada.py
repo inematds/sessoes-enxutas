@@ -162,7 +162,7 @@ def julgar(a):
         for k in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT"):
             e.pop(k, None)
         (RAIZ / "juiz").mkdir(exist_ok=True)
-        r = subprocess.run(["claude", "-p", "--model", "claude-opus-5-5", "--tools", "", "--setting-sources", "project,local"],
+        r = subprocess.run(["claude", "-p", "--model", os.environ.get("INEMA_CLAUDE_TOPO", "claude-opus-5-6"), "--tools", "", "--setting-sources", "project,local"],
                            input=pedido, cwd=RAIZ / "juiz", env=e, capture_output=True, text=True, timeout=600)
         t = r.stdout
         try:

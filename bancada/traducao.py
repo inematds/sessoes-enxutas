@@ -29,7 +29,7 @@ def env(enxuto):
     return e
 
 
-def chamar(pedido, enxuto, cwd, modelo="claude-sonnet-5-5"):
+def chamar(pedido, enxuto, cwd, modelo=os.environ.get("INEMA_CLAUDE_MENOR", "claude-sonnet-5-6")):
     args = ["claude", "-p", "--model", modelo, "--output-format", "json", "--tools", ""]
     if enxuto:
         args += ["--setting-sources", "project,local"]
@@ -74,7 +74,7 @@ def julgar(item, versoes):
               "(nada faltando), no formato pedido, sem comentário extra. Responda SÓ JSON: "
               '{"notas": {"X": n, ...}, "problemas": {"X": "curto ou vazio", ...}}\n\n=== PEDIDO ===\n'
               + item["pedido"] + "\n\n" + corpo)
-    r = chamar(pedido, True, str(RAIZ / "trad"), modelo="claude-opus-5-5")
+    r = chamar(pedido, True, str(RAIZ / "trad"), modelo=os.environ.get("INEMA_CLAUDE_TOPO", "claude-opus-5-6"))
     txt = re.sub(r"^```\w*\n|\n```$", "", r["texto"].strip())
     try:
         j = json.loads(txt[txt.find("{"): txt.rfind("}") + 1])
